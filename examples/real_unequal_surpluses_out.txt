@@ -1,0 +1,16 @@
+The example of Section 4.3 (no public spending):  g = (0.0, 0.0, 0.0)  D_{-1} = 0.25
+  commitment plan: c = 0.923534 0.895151 0.895151   surpluses in periods 1 and 2: 0.093856 0.093856
+  (i)  equal payments S0 = L0 = 0.093856: period-1 government chooses c1, c2 = 0.895151 0.895151   distance from the commitment plan 5.6e-09   its new issue S1 = -0.000000
+  (ii) payments equal to the commitment surpluses: period-1 government chooses c1, c2 = 0.895151 0.895151   distance from the commitment plan 7.2e-09   its new issue S1 = -0.000000
+Equal public spending in periods 1 and 2:  g = (0.1, 0.1, 0.1)  D_{-1} = 0.25
+  commitment plan: c = 0.839750 0.771818 0.771818   surpluses in periods 1 and 2: 0.098933 0.098933
+  (i)  equal payments S0 = L0 = 0.098933: period-1 government chooses c1, c2 = 0.771818 0.771818   distance from the commitment plan 6.6e-09   its new issue S1 = -0.000000
+  (ii) payments equal to the commitment surpluses: period-1 government chooses c1, c2 = 0.771818 0.771818   distance from the commitment plan 4.6e-10   its new issue S1 = -0.000000
+Unequal public spending:  g = (0.1, 0.05, 0.15)  D_{-1} = 0.25
+  commitment plan: c = 0.840429 0.772863 0.772863   surpluses in periods 1 and 2: 0.136903 0.059616
+  (i)  equal payments S0 = L0 = 0.099250: period-1 government chooses c1, c2 = 0.772863 0.772863   distance from the commitment plan 8.4e-09   its new issue S1 = -0.039634
+  (ii) payments equal to the commitment surpluses: period-1 government chooses c1, c2 = 0.785894 0.761039   distance from the commitment plan 1.3e-02   its new issue S1 = 0.008086
+Unequal public spending, reversed:  g = (0.1, 0.15, 0.05)  D_{-1} = 0.25
+  commitment plan: c = 0.839070 0.770772 0.770772   surpluses in periods 1 and 2: 0.061066 0.138144
+  (i)  equal payments S0 = L0 = 0.098617: period-1 government chooses c1, c2 = 0.770772 0.770772   distance from the commitment plan 7.7e-09   its new issue S1 = 0.039527
+  (ii) payments equal to the commitment surpluses: period-1 government chooses c1, c2 = 0.759511 0.784533   distance from the commitment plan 1.4e-02   its new issue S1 = -0.008330

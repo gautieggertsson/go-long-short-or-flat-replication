@@ -1,0 +1,8 @@
+nominal: dPi1/dm0 num -3.9181459e-11  formula -3.9183718e-11
+nominal: dD1/dm0  num 1.2007249e-6  formula 1.2007609e-6
+nominal: margin/gamma0 num 1.8739445e-13  formula 1.8751816e-13
+nominal: root m0 0.92967819  D0/D-1 0.716937
+real: m0=0.357143 c1-c2=0.0188445 dc2=0.062701 margin num 0.00689726 formula 0.00689726 MU-neutral 1.07315e-15
+real: m0=0.642857 c1-c2=-0.0183782 dc2=0.0705985 margin num -0.00674033 formula -0.00674033 MU-neutral -1.20986e-15
+real: m0=0.5 c1-c2=0.0 dc2=0.0671432 margin num 7.88487e-17 formula 0.0 MU-neutral -9.76455e-17
+default: dq1/dm0 num -0.033609609  formula -0.033609609

@@ -1,0 +1,17 @@
+no shock: m0* = 1.3044
+shock xi1/xi0 = 1.12321: at m0 = 1.3044, output -7.50 pct, inflation -2.47 pct, bound binds True
+======================================================================
+persistent shock, xi2 = xi1
+  grid peak -1.50, slope sign changes 1; m0* = -1.4427, D0* = 0.6778, bound binds True
+  nu0 = 0.00444, gamma0 W1 = 0.00217; first term -4.527e-05, second +4.527e-05, formula +4.7e-12, finite difference +4.7e-12, dV1/dm0 +0.0e+00
+  output -1.06 pct, inflation -0.35 pct, period-1 inflation +1.37 pct, q1 = 0.98823
+  q1 > 1 on the grid at: [np.float64(-6.0), np.float64(-5.75), np.float64(-5.5), np.float64(-5.25), np.float64(-5.0), np.float64(-4.75), np.float64(-4.5), np.float64(-4.25), np.float64(-4.0), np.float64(-3.75), np.float64(-3.5), np.float64(-3.25), np.float64(-3.0), np.float64(-2.75)]
+  on m0 = 0, 0.5, ..., 6: bound binds, nu0 > gamma0 W1 and dq0S/dm0 > 0 at every point: True
+  m0 = 0.5: formula -2.1770434636e-04, finite difference -2.1770434638e-04
+  m0 = 1.0: formula -2.9473046582e-04, finite difference -2.9473046591e-04
+======================================================================
+transitory shock, xi2 = xi0
+  grid peak -2.00, slope sign changes 1; m0* = -1.9378, D0* = 0.5395, bound binds True
+  nu0 = 0.00459, gamma0 W1 = 0.00225; first term -2.939e-05, second +2.939e-05, formula +1.6e-12, finite difference +1.6e-12, dV1/dm0 -1.9e-14
+  output -1.04 pct, inflation -0.34 pct, period-1 inflation +1.37 pct, q1 = 0.88004
+  q1 > 1 on the grid at: none

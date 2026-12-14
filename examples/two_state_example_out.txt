@@ -1,0 +1,381 @@
+==============================================================================================================
+PART A (symbolic). The default example: response of the period-1 government to the swap
+==============================================================================================================
+      PASS  route 1: D D_1 = (gamma_1/(-Phi_1'')) [ -q_1' + gamma_1 MR (q_1 - qbar_1) ],  MR = q_1 + q_1' S_1
+      PASS  curvature: -Phi_1'' = gamma_1^2 MR^2 - gamma_1 MR' - G''
+      PASS  route 2: Lemma A.1(b) gives dx/dtheta = gamma_1 Sigma_1 grad W_1(d) + Psi_1 W_1(d), the form of Appendix A.6
+      PASS  route 2: the substitution response of D_1 is -gamma_1 q_1'/(-Phi_1''), the first term of route 1
+      PASS  route 2: the income response of D_1 is gamma_1^2 MR (q_1 - qbar_1)/(-Phi_1''), the second term of route 1
+      PASS  route 2: Sigma_1 times the budget gradient is zero (Lemma A.1(c))
+      PASS  envelope: the derivative of the Lagrangian along d is -gamma_1 (q_1 - qbar_1)
+      PASS  dD_1/dy_1 = -gamma_1^2 MR/(-Phi_1'')
+      PASS  dc_1/dy_1 = 1 + MR dD_1/dy_1 = 1 - gamma_1^2 MR^2/(-Phi_1'')
+      PASS  uniform default values: dq_1/dD_1 = -beta gamma_2/vbar_2
+      PASS  uniform default values: G'' = -(q_1' gamma_2 + q_1 gamma_2^2)
+      PASS  uniform: dc_1/dy_1 = [gamma_1 (2 + V_2) - gamma_2] / [gamma_1 (2 + V_2) - gamma_2 + q_1 V_2 gamma_2]
+      PASS  uniform: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)], so q_1 rises in a state only if V_2 (qbar_1 - q_1) > 1
+      PASS  uniform: V_2 (qbar_1 - q_1) <= V_2 (beta - beta V_2/vbar_2) <= beta vbar_2/4, so q_1 falls in both states when vbar_2 < 4/beta
+      PASS  leading order: Cov_0(gamma_1, q_1)/(gamma_0 E_0 D q_1) = (gamma_1^2/gamma_0) (dc_1/dy_1) V_2 sigma^2
+   time so far 6 s
+
+==============================================================================================================
+PART B (numerical). The default example with two states: beta = 0.95, y = 3, D_{-1} = 0.5, vbar_2 = 1.5
+==============================================================================================================
+ Version: p_1 = 1
+   p_1 = 1, test issue: S_0 = 0.25, L_0 = 0.15, sigma = 0.6
+      high state: D_1 -0.042052553  q_1 0.7046039  gamma_1 0.31107305  p_1 1.0  S_1 -0.192053  V_2 1.11253   D D_1 0.36654804 = substitution 0.34672093 + income 0.019827106   D q_1 -0.076312649
+      low  state: D_1 0.41373334  q_1 0.60180308  gamma_1 0.43314128  p_1 1.0  S_1 0.263733  V_2 0.950215   D D_1 0.37038788 = substitution 0.38940709 + income -0.019019211   D q_1 -0.090701781
+      qbar_1 0.65320349  q_0^S 0.95   D q_0^S 0.0   D q_0^L -0.079331855
+      margin -0.001223685256 = benefit 0.0 + dilution -0.0042040048 + hedging term 0.0029803195
+      PASS  p_1 = 1, test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  p_1 = 1, test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  p_1 = 1, test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  p_1 = 1, test issue: response D D_1 = substitution + income effect in both states
+      PASS  p_1 = 1, test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  p_1 = 1, test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  p_1 = 1, test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  p_1 = 1, test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  p_1 = 1, test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  p_1 = 1, test issue: with p_1 = 1 the hedging term is -beta Cov_0(gamma_1, q_1) and D q_0^S = 0
+      PASS  p_1 = 1, test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  p_1 = 1, test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  p_1 = 1, test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.04884), so q_1 falls
+   p_1 = 1, test issue: S_0 = 0.35, L_0 = -0.1, sigma = 0.6
+      high state: D_1 -0.15773858  q_1 0.72824222  gamma_1 0.31172533  p_1 1.0  S_1 -0.0577386  V_2 1.14986   D D_1 0.35408094 = substitution 0.33504835 + income 0.019032595   D q_1 -0.071016412
+      low  state: D_1 0.29838721  q_1 0.62943765  gamma_1 0.43463901  p_1 1.0  S_1 0.398387  V_2 0.993849   D D_1 0.355481 = substitution 0.37383574 + income -0.018354738   D q_1 -0.083334653
+      qbar_1 0.67883994  q_0^S 0.95   D q_0^S 0.0   D q_0^L -0.073316756
+      margin 0.005533019618 = benefit 0.0 + dilution 0.002648717 + hedging term 0.0028843026
+      PASS  p_1 = 1, test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  p_1 = 1, test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  p_1 = 1, test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  p_1 = 1, test issue: response D D_1 = substitution + income effect in both states
+      PASS  p_1 = 1, test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  p_1 = 1, test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  p_1 = 1, test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  p_1 = 1, test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  p_1 = 1, test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  p_1 = 1, test issue: with p_1 = 1 the hedging term is -beta Cov_0(gamma_1, q_1) and D q_0^S = 0
+      PASS  p_1 = 1, test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  p_1 = 1, test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  p_1 = 1, test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.0491), so q_1 falls
+   p_1 = 1, test issue: S_0 = 0.3, L_0 = 0.05, sigma = 0.15
+      high state: D_1 0.088276798  q_1 0.67687188  gamma_1 0.34771621  p_1 1.0  S_1 0.0382768  V_2 1.06875   D D_1 0.36255442 = substitution 0.35771127 + income 0.0048431544   D q_1 -0.078859763
+      low  state: D_1 0.20246236  q_1 0.65153509  gamma_1 0.37745327  p_1 1.0  S_1 0.152462  V_2 1.02874   D D_1 0.3633275 = substitution 0.36812508 + income -0.0047975825   D q_1 -0.082253556
+      qbar_1 0.66420348  q_0^S 0.95   D q_0^S 0.0   D q_0^L -0.076528826
+      margin -0.001179613926 = benefit 0.0 + dilution -0.0013585563 + hedging term 0.00017894238
+      PASS  p_1 = 1, test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  p_1 = 1, test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  p_1 = 1, test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  p_1 = 1, test issue: response D D_1 = substitution + income effect in both states
+      PASS  p_1 = 1, test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  p_1 = 1, test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  p_1 = 1, test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  p_1 = 1, test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  p_1 = 1, test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  p_1 = 1, test issue: with p_1 = 1 the hedging term is -beta Cov_0(gamma_1, q_1) and D q_0^S = 0
+      PASS  p_1 = 1, test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  p_1 = 1, test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  p_1 = 1, test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.01303), so q_1 falls
+   p_1 = 1, no shock: S_0 = 0.25, L_0 = 0.15, sigma = 0.0
+      high state: D_1 0.18813838  q_1 0.65476962  gamma_1 0.36036402  p_1 1.0  S_1 0.0381384  V_2 1.03385   D D_1 0.36832187 = substitution 0.36832187 + income 0.0   D q_1 -0.082959457
+      low  state: D_1 0.18813838  q_1 0.65476962  gamma_1 0.36036402  p_1 1.0  S_1 0.0381384  V_2 1.03385   D D_1 0.36832187 = substitution 0.36832187 + income 0.0   D q_1 -0.082959457
+      qbar_1 0.65476962  q_0^S 0.95   D q_0^S 0.0   D q_0^L -0.078811484
+      margin -0.004176099748 = benefit 0.0 + dilution -0.0041760997 + hedging term 0.0
+      PASS  p_1 = 1, no shock: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  p_1 = 1, no shock: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  p_1 = 1, no shock: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  p_1 = 1, no shock: response D D_1 = substitution + income effect in both states
+      PASS  p_1 = 1, no shock: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  p_1 = 1, no shock: D q_0^S and D q_0^L equal their formulas
+      PASS  p_1 = 1, no shock: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  p_1 = 1, no shock: margin = benefit + dilution + hedging term, each from its formula
+      PASS  p_1 = 1, no shock: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  p_1 = 1, no shock: with p_1 = 1 the hedging term is -beta Cov_0(gamma_1, q_1) and D q_0^S = 0
+      PASS  p_1 = 1, no shock: the margin is that of Proposition 4 per unit of the swap, and the other two terms are zero
+      PASS  p_1 = 1, no shock: the optimal issue is all short (L_0* = 4.07e-21) and the period-0 Hessian is negative definite
+   equilibrium without a shock: S_0 0.2953013506  c_0 2.7805363  c_1 2.7805363  c_2 2.8870597  q_1 0.67148444  p_1 1.0  D_1 0.11294027  V_2 1.0602386
+   dc_1/dy_1 = 0.7536059591 (numerical 0.7536059591)   dq_1/dy_1 = 0.083579165   dgamma_1/dy_1 = -0.097473641
+      PASS  p_1 = 1: dc_1/dy_1 = 1 - (gamma_2 q_1)^2/(-Phi_1'') equals its closed form and the numerical derivative, and lies in (0, 1)
+      PASS  p_1 = 1: dgamma_1/dy_1 = -gamma_1^2 dc_1/dy_1 < 0 and dq_1/dy_1 = q_1' dD_1/dy_1 > 0
+      PASS  p_1 = 1: without a shock gamma_0 = gamma_1, so the leading-order issue is (dc_1/dy_1) log(c_2) sigma^2/c_1
+   leading order: L_0*/sigma^2 = 0.287355401284
+   sigma      sigma/y     S_0*            L_0*             L_0*/sigma^2     leading order    m_0*
+   0.6        0.2        0.179961476     0.09889524613    0.274709017      0.2873554013     0.354645
+   0.3        0.1        0.2655576454    0.02556626747    0.2840696386     0.2873554013     0.0878192
+   0.15       0.05       0.28780561      0.006446828415   0.2865257073     0.2873554013     0.0219092
+   0.075      0.025      0.2934236267    0.001615204427   0.2871474537     0.2873554013     0.00547455
+   0.0375     0.0125     0.2948316821    0.0004040203802  0.2873033815     0.2873554013     0.00136847
+   0.01875    0.00625    0.2951839186    0.0001010188105  0.2873423943     0.2873554013     0.000342106
+      PASS  p_1 = 1: at every optimum the period-0 Hessian is negative definite and L_0* > 0
+      PASS  p_1 = 1: at every optimum gamma_2 < (2 + V_2) gamma_1 in both states, gamma_2 <= gamma_1 where the period-1 government sells new debt, and gamma_1 and D_1 are higher and q_1 lower in the low state
+   error of the leading order, ratio between successive rows: 3.8488, 3.9602, 3.9899, 3.9975, 3.9994
+      PASS  p_1 = 1: L_0*/sigma^2 converges to the leading-order value, with an error of order sigma^2 (ratios near 4)
+   p_1 = 1, optimal issue at sigma = 0.3: S_0 = 0.265558, L_0 = 0.0255663, sigma = 0.3
+      high state: D_1 0.0025408725  q_1 0.69525115  gamma_1 0.33129763  p_1 1.0  S_1 -0.0230254  V_2 1.09776   D D_1 0.35937622 = substitution 0.34973222 + income 0.0096440009   D q_1 -0.075932625
+      low  state: D_1 0.23112802  q_1 0.64501201  gamma_1 0.38955492  p_1 1.0  S_1 0.205562  V_2 1.01844   D D_1 0.36084766 = substitution 0.37032151 + income -0.0094738525   D q_1 -0.08253789
+      qbar_1 0.67013158  q_0^S 0.95   D q_0^S 0.0   D q_0^L -0.075273495
+      margin -1.346638883e-22 = benefit 0.0 + dilution -0.00069511412 + hedging term 0.00069511412
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: response D D_1 = substitution + income effect in both states
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: D q_0^S and D q_0^L equal their formulas
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: margin = benefit + dilution + hedging term, each from its formula
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: with p_1 = 1 the hedging term is -beta Cov_0(gamma_1, q_1) and D q_0^S = 0
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: the margin is zero, hedging term = -(benefit + dilution)
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: L_0* = Cov_0(gamma_1, q_1)/(gamma_0 E_0 D q_1)
+      PASS  p_1 = 1, optimal issue at sigma = 0.3: no point of a grid of 168 other issues does better
+   rows of Table 4:
+   sigma/y   S_0*          L_0*          leading order  m_0*        D_1 high     D_1 low      S_1 high     S_1 low
+   0.025     0.29342363    0.0016152044  0.0016163741   0.00547455  0.0846122    0.141762     0.082997     0.140146
+   0.05      0.28780561    0.0064468284  0.0064654965   0.0219092   0.0567752    0.171073     0.0503283    0.164626
+   0.075     0.27849236    0.014453254   0.014547367    0.0493377   0.0294221    0.200866     0.0149688    0.186413
+   0.1       0.26555765    0.025566267   0.025861986    0.0878192   0.00254087   0.231128     -0.0230254   0.205562
+      PASS  Table 4, default example: L_0* exact, L_0* to leading order and m_0* exact round to the entries of the table (sigma/y = 2.5, 5, 7.5, 10 percent), and every Hessian is negative definite
+      PASS  Table 4, default example: in every row gamma_2 < (2 + V_2) gamma_1 at 17 endowments from the low to the high state, and c_1 rises, D_1 falls and q_1 rises with the endowment
+      PASS  Table 4, default example: D_1 is positive in both states in every row. The period-1 government sells new debt in both states up to 7.5 percent, and at 10 percent it buys back debt in the high state
+      PASS  default example: in the high state D_1 is close to zero at 10 percent (0.00254) and negative at 12 percent (-0.0186)
+   time so far 7 s
+
+ Version: 0 < p_1 < 1 (vbar_1 = 2.5)
+   0 < p_1 < 1 (vbar_1 = 2.5), test issue: S_0 = 0.25, L_0 = 0.15, sigma = 0.6
+      high state: D_1 -0.042052553  q_1 0.7046039  gamma_1 0.31107305  p_1 0.90887  S_1 -0.192053  V_2 1.11253   D D_1 0.36443821 = substitution 0.34672093 + income 0.017717275   D q_1 -0.075873398
+      low  state: D_1 0.41373334  q_1 0.60180308  gamma_1 0.43314128  p_1 0.734045  S_1 0.263733  V_2 0.950215   D D_1 0.36836402 = substitution 0.38940709 + income -0.021043072   D q_1 -0.090206172
+      qbar_1 0.65867308  q_0^S 0.78038462   D q_0^S 0.0019655318   D q_0^L -0.06330407
+      margin -0.0008275614486 = benefit 0.00024730527 + dilution -0.0034953505 + hedging term 0.0024204838
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: response D D_1 = substitution + income effect in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S = (q_0^S/vbar_1) w (1 - w) [gamma_1/p_1 (-sigma) - gamma_1/p_1 (sigma)][q_1(sigma) - q_1(-sigma)], and the dilution is gamma_0 beta L_0 (E_0[p_1 D q_1] - E_0[gamma_1 (q_1 - qbar_1)^2]/vbar_1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.05404), so q_1 falls
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the swap raises q_0^S, and gamma_1/p_1 is higher in the low state
+   0 < p_1 < 1 (vbar_1 = 2.5), test issue: S_0 = 0.35, L_0 = -0.1, sigma = 0.6
+      high state: D_1 -0.15773858  q_1 0.72824222  gamma_1 0.31172533  p_1 0.918728  S_1 -0.0577386  V_2 1.14986   D D_1 0.35207342 = substitution 0.33504835 + income 0.017025074   D q_1 -0.070613773
+      low  state: D_1 0.29838721  q_1 0.62943765  gamma_1 0.43463901  p_1 0.743409  S_1 0.398387  V_2 0.993849   D D_1 0.35354498 = substitution 0.37383574 + income -0.02029076   D q_1 -0.082880796
+      qbar_1 0.68405079  q_0^S 0.78951501   D q_0^S 0.0018926684   D q_0^L -0.059149646
+      margin 0.004786481596 = benefit 0.00019577608 + dilution 0.0022203213 + hedging term 0.0023703842
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: response D D_1 = substitution + income effect in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S = (q_0^S/vbar_1) w (1 - w) [gamma_1/p_1 (-sigma) - gamma_1/p_1 (sigma)][q_1(sigma) - q_1(-sigma)], and the dilution is gamma_0 beta L_0 (E_0[p_1 D q_1] - E_0[gamma_1 (q_1 - qbar_1)^2]/vbar_1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.05428), so q_1 falls
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the swap raises q_0^S, and gamma_1/p_1 is higher in the low state
+   0 < p_1 < 1 (vbar_1 = 2.5), test issue: S_0 = 0.3, L_0 = 0.05, sigma = 0.15
+      high state: D_1 0.088276798  q_1 0.67687188  gamma_1 0.34771621  p_1 0.852228  S_1 0.0382768  V_2 1.06875   D D_1 0.36242772 = substitution 0.35771127 + income 0.0047164549   D q_1 -0.078832204
+      low  state: D_1 0.20246236  q_1 0.65153509  gamma_1 0.37745327  p_1 0.808775  S_1 0.152462  V_2 1.02874   D D_1 0.36320199 = substitution 0.36812508 + income -0.0049230898   D q_1 -0.082225142
+      qbar_1 0.6645349  q_0^S 0.78897668   D q_0^S 0.00011723963   D q_0^L -0.063444495
+      margin -0.000986906745 = benefit 1.413995e-5 + dilution -0.001149557 + hedging term 0.00014851026
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: response D D_1 = substitution + income effect in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S and D q_0^L equal their formulas
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: margin = benefit + dilution + hedging term, each from its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: D q_0^S = (q_0^S/vbar_1) w (1 - w) [gamma_1/p_1 (-sigma) - gamma_1/p_1 (sigma)][q_1(sigma) - q_1(-sigma)], and the dilution is gamma_0 beta L_0 (E_0[p_1 D q_1] - E_0[gamma_1 (q_1 - qbar_1)^2]/vbar_1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: q_1 is higher and gamma_1 lower in the high state, and the hedging term is positive
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the income effect raises D_1 in the high state and lowers it in the low state, and q_1 still falls in both
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: V_2 (qbar_1 - q_1) is below beta vbar_2/4 = 0.3562 < 1 in both states (largest 0.01337), so q_1 falls
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), test issue: the swap raises q_0^S, and gamma_1/p_1 is higher in the low state
+   0 < p_1 < 1 (vbar_1 = 2.5), no shock: S_0 = 0.25, L_0 = 0.15, sigma = 0.0
+      high state: D_1 0.18813838  q_1 0.65476962  gamma_1 0.36036402  p_1 0.828643  S_1 0.0381384  V_2 1.03385   D D_1 0.36832187 = substitution 0.36832187 + income 0.0   D q_1 -0.082959457
+      low  state: D_1 0.18813838  q_1 0.65476962  gamma_1 0.36036402  p_1 0.828643  S_1 0.0381384  V_2 1.03385   D D_1 0.36832187 = substitution 0.36832187 + income 0.0   D q_1 -0.082959457
+      qbar_1 0.65476962  q_0^S 0.7872104   D q_0^S 1.8437269e-25   D q_0^L -0.065306548
+      margin -0.003531204982 = benefit 0.0 + dilution -0.003531205 + hedging term 0.0
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: response D D_1 = substitution + income effect in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: D q_0^S and D q_0^L equal their formulas
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: margin = benefit + dilution + hedging term, each from its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: D q_0^S = (q_0^S/vbar_1) w (1 - w) [gamma_1/p_1 (-sigma) - gamma_1/p_1 (sigma)][q_1(sigma) - q_1(-sigma)], and the dilution is gamma_0 beta L_0 (E_0[p_1 D q_1] - E_0[gamma_1 (q_1 - qbar_1)^2]/vbar_1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: the margin is that of Proposition 4 per unit of the swap, and the other two terms are zero
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), no shock: the optimal issue is all short (L_0* = 3.65e-21) and the period-0 Hessian is negative definite
+   equilibrium without a shock: S_0 0.2478990233  c_0 2.6985818  c_1 2.8161781  c_2 2.9051323  q_1 0.67543665  p_1 0.84322  D_1 0.094867729  V_2 1.0664789
+   dc_1/dy_1 = 0.750201343 (numerical 0.750201343)   dq_1/dy_1 = 0.083172107   dgamma_1/dy_1 = -0.094592695
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5): dc_1/dy_1 = 1 - (gamma_2 q_1)^2/(-Phi_1'') equals its closed form and the numerical derivative, and lies in (0, 1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5): dgamma_1/dy_1 = -gamma_1^2 dc_1/dy_1 < 0 and dq_1/dy_1 = q_1' dD_1/dy_1 > 0
+   leading order: L_0*/sigma^2 = 0.291600634624
+   sigma      sigma/y     S_0*            L_0*             L_0*/sigma^2     leading order    m_0*
+   0.6        0.2        0.1597565619    0.1022858332     0.2841273144     0.2916006346     0.390341
+   0.3        0.1        0.2253198459    0.02607246147    0.2896940164     0.2916006346     0.103712
+   0.15       0.05       0.2422193868    0.006550233984   0.2911215104     0.2916006346     0.0263305
+   0.075      0.025      0.2464769224    0.001639578926   0.291480698      0.2916006346     0.0066081
+   0.0375     0.0125     0.2475433609    0.0004100212135  0.2915706407     0.2916006346     0.00165362
+   0.01875    0.00625    0.2478100991    0.0001025132117  0.2915931355     0.2916006346     0.000413505
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5): at every optimum the period-0 Hessian is negative definite and L_0* > 0
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5): at every optimum gamma_2 < (2 + V_2) gamma_1 in both states, gamma_2 <= gamma_1 where the period-1 government sells new debt, and gamma_1 and D_1 are higher and q_1 lower in the low state
+   error of the leading order, ratio between successive rows: 3.9197, 3.9794, 3.9948, 3.9987, 3.9997
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5): L_0*/sigma^2 converges to the leading-order value, with an error of order sigma^2 (ratios near 4)
+   0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: S_0 = 0.22532, L_0 = 0.0260725, sigma = 0.3
+      high state: D_1 -0.01260087  q_1 0.6984424  gamma_1 0.32811962  p_1 0.8848  S_1 -0.0386733  V_2 1.1028   D D_1 0.35751287 = substitution 0.34838663 + income 0.0091262429   D q_1 -0.075159249
+      low  state: D_1 0.21625033  q_1 0.64840592  gamma_1 0.38491257  p_1 0.799663  S_1 0.190178  V_2 1.0238   D D_1 0.35906547 = substitution 0.36899445 + income -0.0099289823   D q_1 -0.0816913
+      qbar_1 0.67468864  q_0^S 0.80011987   D q_0^S 0.00044127025   D q_0^L -0.062405518
+      margin -1.036252227e-22 = benefit 3.9782855e-5 + dilution -0.00060675974 + hedging term 0.00056697689
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: each government is at a maximum, and -Phi_1'' equals its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: first-order condition gamma_1 (q_1 + q_1' S_1) = q_1 gamma_2 in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: envelope, D V_1 = -gamma_1 (q_1 - qbar_1) in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: response D D_1 = substitution + income effect in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: D q_1 = -(gamma_1 q_1'^2/(-Phi_1'')) [1 + V_2 (q_1 - qbar_1)] in both states
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: D q_0^S and D q_0^L equal their formulas
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: equation (17), margin = gamma_0 (S_0 D q_0^S + L_0 D q_0^L) + H_0 with numerical price responses
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: margin = benefit + dilution + hedging term, each from its formula
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to p_1
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: D q_0^S = (q_0^S/vbar_1) w (1 - w) [gamma_1/p_1 (-sigma) - gamma_1/p_1 (sigma)][q_1(sigma) - q_1(-sigma)], and the dilution is gamma_0 beta L_0 (E_0[p_1 D q_1] - E_0[gamma_1 (q_1 - qbar_1)^2]/vbar_1)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: the margin is zero, hedging term = -(benefit + dilution)
+      PASS  0 < p_1 < 1 (vbar_1 = 2.5), optimal issue at sigma = 0.3: no point of a grid of 168 other issues does better
+   time so far 7 s
+
+==============================================================================================================
+PART C (symbolic). The nominal example: series solution in eta of the exact first-order conditions
+==============================================================================================================
+      PASS  period 2: Pi_2 = 1 + eta D_1^2 - 3 eta^2 D_1^4 solves Pi_2^3 (Pi_2 - 1) = eta D_1^2 through eta^2
+      PASS  order zero, with g = -s_1: D_1 = T_1 + g = T_2 = (W_1 + g)/(1 + beta), with W_1 = S_0 + beta L_0
+      PASS  order one: Pi_1 - 1 = eta W_1 (W_1 + g)/(1 + beta) and Pi_2 - 1 = eta D_1^2
+      PASS  the three terms of the margin vanish at orders zero and one in eta
+      PASS  high state: D D_1 = (2 eta/(1 + beta)^3) [(W_1 - s_1)^2 + beta s_1 W_1] at lowest order, positive, so q_1 falls
+      PASS  low state: D D_1 = (2 eta/(1 + beta)^3) [(W_1 - s_1)^2 + beta s_1 W_1] at lowest order, positive, so q_1 falls
+      PASS  spreads: q_1(sigma) - q_1(-sigma) = 4 beta eta sigma W_1/(1 + beta)^2 and gamma_1(-sigma) - gamma_1(sigma) = 2 lambda_T sigma/(1 + beta), at lowest order
+      PASS  benefit/gamma_0 = eta^2 2 beta^2 W_1^2 (W_1^2 + 2 sigma^2)/(1 + beta)^3
+      PASS  dilution/gamma_0 = -eta^2 4 beta^2 L_0 W_1 (W_1^2 + (3 - beta) sigma^2)/(1 + beta)^4
+      PASS  hedging term/lambda_pi = eta^2 2 beta^2 sigma^2 W_1/(1 + beta)^3
+      PASS  sigma = 0: benefit + dilution is the margin (22) of Proposition 5 per unit of the swap, with D_1 = W_1/(1 + beta)
+      PASS  the hedging term is sv times the benefit at sigma = 0, with sv = sigma^2/((1 + beta)^3 eta T_0^4) and T_0 = W_1/(1 + beta)
+      PASS  sigma^2 of order eta: margin/gamma_0 = eta^2 [2 beta^2 D_1^2 W_1/(1 + beta)^2] [(1 + beta) W_1 (1 + sv) - 2 L_0]
+      PASS  the bracket vanishes at L_0* = (1 + beta) W_1 (1 + sv)/2 = (1 + beta)^2 T_0/2 + sigma^2/(2 (1 + beta) eta T_0^3)
+      PASS  there m_0* = (1 + beta)(1 + sv)/(3 - beta^2 + (1 - beta^2) sv)
+      PASS  m_0* exceeds one when sv > (1 - beta)(2 + beta)/(beta (1 + beta))
+   time so far 37 s
+
+==============================================================================================================
+PART D (numerical). The nominal example with two states: beta = 0.95, D_{-1} = 0.5, lambda_pi = 1
+==============================================================================================================
+ The three terms at a test issue
+   test issue: eta = 0.04, S_0 = 0.05, L_0 = 0.3, sigma = 0.02
+      margin 5.394365088e-8 = benefit 3.4674696e-8 + dilution -3.1999798e-8 + hedging term 5.1268753e-8
+      ratio to the lowest order: benefit 0.96942492, dilution 0.97386798, hedging term 0.98232366
+      PASS  test issue, eta = 0.04: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.04: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.04: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.02, S_0 = 0.05, L_0 = 0.3, sigma = 0.02
+      margin 1.328077233e-8 = benefit 4.4108253e-9 + dilution -4.0613721e-9 + hedging term 1.2931319e-8
+      ratio to the lowest order: benefit 0.98451573, dilution 0.98679492, hedging term 0.99107077
+      PASS  test issue, eta = 0.02: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.02: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.02: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.01, S_0 = 0.05, L_0 = 0.3, sigma = 0.02
+      margin 3.291974694e-9 = benefit 5.5623735e-10 + dilution -5.1158031e-10 + hedging term 3.2473177e-9
+      ratio to the lowest order: benefit 0.99220776, dilution 0.99336217, hedging term 0.99551224
+      PASS  test issue, eta = 0.01: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.01: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.01: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.005, S_0 = 0.05, L_0 = 0.3, sigma = 0.02
+      margin 8.192986455e-10 = benefit 6.9838249e-11 + dilution -6.4194119e-11 + hedging term 8.1365452e-10
+      ratio to the lowest order: benefit 0.99609124, dilution 0.9966722, hedging term 0.99775028
+      PASS  test issue, eta = 0.005: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.005: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.005: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+      PASS  test issue (S_0, L_0, sigma) = (0.05, 0.30, 0.02): the benefit converges to its lowest order, error of order eta (last error -0.00391, ratios 1.975, 1.987, 1.994)
+      PASS  test issue (S_0, L_0, sigma) = (0.05, 0.30, 0.02): the dilution converges to its lowest order, error of order eta (last error -0.00333, ratios 1.979, 1.989, 1.995)
+      PASS  test issue (S_0, L_0, sigma) = (0.05, 0.30, 0.02): the hedging term converges to its lowest order, error of order eta (last error -0.00225, ratios 1.98, 1.99, 1.995)
+   test issue: eta = 0.04, S_0 = 0.2, L_0 = 0.1, sigma = 0.06
+      margin 4.259968092e-7 = benefit 2.7134297e-8 + dilution -9.5033829e-9 + hedging term 4.0836589e-7
+      ratio to the lowest order: benefit 0.973518, dilution 0.97881681, hedging term 0.98726012
+      PASS  test issue, eta = 0.04: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.04: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.04: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.02, S_0 = 0.2, L_0 = 0.1, sigma = 0.06
+      margin 1.049900165e-7 = benefit 3.4496388e-9 + dilution -1.2049319e-9 + hedging term 1.0274531e-7
+      ratio to the lowest order: benefit 0.98661217, dilution 0.98931169, hedging term 0.99358294
+      PASS  test issue, eta = 0.02: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.02: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.02: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.01, S_0 = 0.2, L_0 = 0.1, sigma = 0.06
+      margin 2.605216513e-8 = benefit 4.3489801e-10 + dilution -1.5169979e-10 + hedging term 2.5768967e-8
+      ratio to the lowest order: benefit 0.9932688, dilution 0.99463134, hedging term 0.99677955
+      PASS  test issue, eta = 0.01: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.01: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.01: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+   test issue: eta = 0.005, S_0 = 0.2, L_0 = 0.1, sigma = 0.06
+      margin 6.488194056e-9 = benefit 5.4595552e-11 + dilution -1.9030827e-11 + hedging term 6.4526293e-9
+      ratio to the lowest order: benefit 0.996625, dilution 0.9973095, hedging term 0.99838678
+      PASS  test issue, eta = 0.005: equation (17), margin = benefit + dilution + hedging term
+      PASS  test issue, eta = 0.005: hedging term = q_0^S w (1 - w) [gamma_1(-sigma) - gamma_1(sigma)][q_1(sigma) - q_1(-sigma)], w the weight of the high state, proportional to h_1
+      PASS  test issue, eta = 0.005: q_1 is higher and gamma_1 lower in the high state, the hedging term is positive, and q_1 falls in both states
+      PASS  test issue (S_0, L_0, sigma) = (0.20, 0.10, 0.06): the benefit converges to its lowest order, error of order eta (last error -0.00337, ratios 1.978, 1.989, 1.994)
+      PASS  test issue (S_0, L_0, sigma) = (0.20, 0.10, 0.06): the dilution converges to its lowest order, error of order eta (last error -0.00269, ratios 1.982, 1.991, 1.995)
+      PASS  test issue (S_0, L_0, sigma) = (0.20, 0.10, 0.06): the hedging term converges to its lowest order, error of order eta (last error -0.00161, ratios 1.985, 1.993, 1.996)
+   time so far 38 s
+
+ The optimal issue. Scaled variance sv = sigma^2/((1 + beta)^3 eta T_0^4), T_0 = D_{-1}/(1 + beta + beta^2)
+   eps        sv        sigma/T_0  S_0*             L_0*            m_0* exact     m_0* formula   difference
+   0.02       0         0.0        0.02782355291    0.3290409396    0.92203328     0.92967819     -0.00764
+   0.01       0         0.0        0.02655463087    0.3311038254    0.92575422     0.92967819     -0.00392
+   0.005      0         0.0        0.02589153339    0.3321698902    0.92768969     0.92967819     -0.00199
+   0.0025     0         0.0        0.02555243676    0.3327119891    0.92867716     0.92967819     -0.001
+      PASS  sv = 0: the exact m_0* converges to the formula, error of order eps (last error -0.001, ratios 1.948, 1.973, 1.986 tending to 2), and every Hessian is positive definite
+   0.02       0.05      0.03019    0.01150171764    0.3462636152    0.96785122     0.97389857     -0.00605
+   0.01       0.05      0.02135    0.01047976276    0.3480454291    0.9707698      0.97389857     -0.00313
+   0.005      0.05      0.01509    0.009939418729   0.3489718822    0.97230675     0.97389857     -0.00159
+   0.0025     0.05      0.01067    0.009661510974   0.3494444123    0.97309565     0.97389857     -0.000803
+      PASS  sv = 0.05: the exact m_0* converges to the formula, error of order eps (last error -0.000803, ratios 1.933, 1.966, 1.983 tending to 2), and every Hessian is positive definite
+   0.02       0.2       0.06037    -0.0373339181    0.3977948732    1.1035727      1.1053377      -0.00177
+   0.01       0.2       0.04269    -0.03767824847   0.3988001242    1.1043367      1.1053377      -0.001
+   0.005      0.2       0.03019    -0.03788320764   0.3993423612    1.1048063      1.1053377      -0.000531
+   0.0025     0.2       0.02135    -0.03799430149   0.3996238231    1.1050642      1.1053377      -0.000274
+      PASS  sv = 0.2: the exact m_0* converges to the formula, error of order eps (last error -0.000274, ratios 1.763, 1.884, 1.942 tending to 2), and every Hessian is positive definite
+   0.02       0.5       0.09546    -0.134428889     0.5002504855    1.3674712      1.3628422      0.00463
+   0.01       0.5       0.0675     -0.1336966711    0.4999961711    1.3649928      1.3628422      0.00215
+   0.005      0.5       0.04773    -0.1333772536    0.4999241324    1.363875       1.3628422      0.00103
+   0.0025     0.5       0.03375    -0.1332297156    0.499902417     1.3633478      1.3628422      0.000506
+      PASS  sv = 0.5: the exact m_0* converges to the formula, error of order eps (last error 0.000506, ratios 2.152, 2.082, 2.043 tending to 2), and every Hessian is positive definite
+      PASS  S_0* is negative (m_0* > 1) exactly for the values of sv above (1 - beta)(2 + beta)/(beta (1 + beta)) = 0.07962
+   time so far 53 s
+
+ Rows for the table: eps = 0.025, sigma in percent of T_0 = D_{-1}/(1 + beta + beta^2)
+   sigma/T_0  sv            S_0*            L_0*            m_0* exact   m_0* formula
+   0 pct      0.0           0.028431038     0.32804236      0.920244     0.929678
+   1 pct      0.00438942    0.026986189     0.32956786      0.924314     0.933568
+   2 pct      0.0175577     0.02265289      0.33414306      0.93651      0.94523
+   5 pct      0.109736      -0.0076281075   0.36611456      1.02128      1.02646
+   10 pct     0.438942      -0.11504147     0.47952646      1.31563      1.311
+      PASS  table rows: without a shock the exact m_0* is 0.920, the entry of Table 3 at eps = 0.025
+      PASS  table rows: the exact m_0* rises with the shock and stays within 0.01 of the formula, and every Hessian is positive definite
+      PASS  Table 4, nominal example: the scaled variance, m_0* exact and m_0* to leading order round to the entries of the table (sigma/T_0 = 0, 1, 2, 5, 10 percent)
+      PASS  the text: at 5 percent of taxes the hedging term is 11 percent of the benefit (sv = 0.11) and the exact maturity is 0.10 above its value without the shock
+   time so far 57 s
+
+==============================================================================================================
+Rows for the table, default example (p_1 = 1): sigma/y, S_0* exact, L_0* exact, L_0* to leading order, m_0* exact
+   0.025     0.293424    0.0016152    0.00161637   0.0054745
+   0.05      0.287806    0.00644683   0.0064655    0.021909
+   0.075     0.278492    0.0144533    0.0145474    0.049338
+   0.1       0.265558    0.0255663    0.025862     0.087819
+
+215 of 215 checks passed
+ALL CHECKS PASSED
+run time 57 s

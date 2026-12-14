@@ -1,0 +1,40 @@
+==============================================================================
+(a) a2=1, xi2/xi1=1 (printed numbers)
+  xi1/xi0=1.0: grid peak at m0=+1.25, slope sign changes on grid: 1; m0*=+1.304382  D0=0.722244  q0S=0.989032  bound binds=False
+      gamma0*W1=0.0022174  nu0=0.0000000  first term=+6.5040e-05  second term=-6.5040e-05  dV1/dm0=+1.7e-14
+      q1 at m0*=0.93924  q1 > 1 on the grid exactly for m0 <= -3.50 (q1=1.00137 there, q1=0.99998 at m0=-3.25)
+  xi1/xi0=1.12: grid peak at m0=-1.25, slope sign changes on grid: 1; m0*=-1.367093  D0=0.676459  q0S=1.000000  bound binds=True
+      gamma0*W1=0.0021661  nu0=0.0043203  first term=-4.3072e-05  second term=+4.3072e-05  dV1/dm0=+3.6e-14
+      q1 at m0*=0.98692  q1 > 1 on the grid exactly for m0 <= -2.75 (q1=1.00089 there, q1=0.99890 at m0=-2.50)
+==============================================================================
+(b) a2=1, xi2/xi1=1/1.12 (transitory shock)
+  xi1/xi0=1.0: grid peak at m0=+1.25, slope sign changes on grid: 1; m0*=+1.262504  D0=0.805712  q0S=0.992054  bound binds=False
+      gamma0*W1=0.0022766  nu0=0.0000000  first term=+8.2718e-05  second term=-8.2718e-05  dV1/dm0=-2.2e-14
+      q1 at m0*=0.83746  q1 <= 1 at every point of the grid
+  xi1/xi0=1.12: grid peak at m0=-1.75, slope sign changes on grid: 1; m0*=-1.805302  D0=0.547497  q0S=1.000000  bound binds=True
+      gamma0*W1=0.0022491  nu0=0.0044592  first term=-2.8929e-05  second term=+2.8929e-05  dV1/dm0=+2.4e-14
+      q1 at m0*=0.88139  q1 <= 1 at every point of the grid
+==============================================================================
+(c) a2=a_pi, xi2/xi1=1 (payoff as displayed for every t)
+  xi1/xi0=1.0: grid peak at m0=+1.25, slope sign changes on grid: 1; m0*=+1.304233  D0=0.722166  q0S=0.989031  bound binds=False
+      gamma0*W1=0.0022173  nu0=0.0000000  first term=+6.5054e-05  second term=-6.5054e-05  dV1/dm0=+0.0e+00
+      q1 at m0*=0.93934  q1 > 1 on the grid exactly for m0 <= -3.25 (q1=1.00005 there, q1=0.99847 at m0=-3.00)
+  xi1/xi0=1.12: grid peak at m0=-1.25, slope sign changes on grid: 1; m0*=-1.367285  D0=0.676569  q0S=1.000000  bound binds=True
+      gamma0*W1=0.0021661  nu0=0.0043201  first term=-4.3058e-05  second term=+4.3058e-05  dV1/dm0=+7.2e-15
+      q1 at m0*=0.98702  q1 > 1 on the grid exactly for m0 <= -2.75 (q1=1.00097 there, q1=0.99899 at m0=-2.50)
+==============================================================================
+A8: printed specification, xi1/xi0 = 1.12, issues with L0 >= 0 (m0 in [0, 6])
+  m0=+0.00 bound binds=True  nu0=0.00754 gamma0*W1=0.00215 dq0S/dm0=+0.02555 margin=-1.3775e-04  conditions hold: True
+  m0=+0.50 bound binds=True  nu0=0.00906 gamma0*W1=0.00222 dq0S/dm0=+0.02735 margin=-2.0925e-04  conditions hold: True
+  m0=+1.00 bound binds=True  nu0=0.01065 gamma0*W1=0.00234 dq0S/dm0=+0.02844 margin=-2.8645e-04  conditions hold: True
+  m0=+1.50 bound binds=True  nu0=0.01217 gamma0*W1=0.00248 dq0S/dm0=+0.02833 margin=-3.5651e-04  conditions hold: True
+  m0=+2.00 bound binds=True  nu0=0.01341 gamma0*W1=0.00260 dq0S/dm0=+0.02687 margin=-4.0433e-04  conditions hold: True
+  m0=+2.50 bound binds=True  nu0=0.01429 gamma0*W1=0.00266 dq0S/dm0=+0.02444 margin=-4.2358e-04  conditions hold: True
+  m0=+3.00 bound binds=True  nu0=0.01480 gamma0*W1=0.00265 dq0S/dm0=+0.02165 margin=-4.1926e-04  conditions hold: True
+  m0=+3.50 bound binds=True  nu0=0.01505 gamma0*W1=0.00258 dq0S/dm0=+0.01894 margin=-4.0045e-04  conditions hold: True
+  m0=+4.00 bound binds=True  nu0=0.01510 gamma0*W1=0.00248 dq0S/dm0=+0.01650 margin=-3.7469e-04  conditions hold: True
+  m0=+4.50 bound binds=True  nu0=0.01503 gamma0*W1=0.00235 dq0S/dm0=+0.01440 margin=-3.4671e-04  conditions hold: True
+  m0=+5.00 bound binds=True  nu0=0.01489 gamma0*W1=0.00222 dq0S/dm0=+0.01261 margin=-3.1905e-04  conditions hold: True
+  m0=+5.50 bound binds=True  nu0=0.01470 gamma0*W1=0.00208 dq0S/dm0=+0.01111 margin=-2.9295e-04  conditions hold: True
+  m0=+6.00 bound binds=True  nu0=0.01448 gamma0*W1=0.00194 dq0S/dm0=+0.00983 margin=-2.6893e-04  conditions hold: True
+  all conditions hold on the grid: True

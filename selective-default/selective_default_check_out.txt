@@ -1,0 +1,79 @@
+Parameters: beta = 0.95  lambda_pi = 1.0  lambda_T = 1.0  default draw N(-0.08, 0.04^2)  inherited real debt B = 0.3
+
+Part 1. Envelope in each period-1 branch
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = S^R  repay: FD -0.247066937406 formula -0.247066937405 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = L^R  repay: FD -0.223540865339 formula -0.223540865337 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = S^N  repay: FD -0.234479064878 formula -0.234479064876 | default on R: FD -0.118540821145 formula -0.118540821145
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = L^N  repay: FD -0.213945768846 formula -0.213945768847 | default on R: FD -0.111007081127 formula -0.111007081127
+  Z0 = [0.1  0.   0.25 0.  ]  j = S^R  repay: FD -0.177728465175 formula -0.177728465175 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.1  0.   0.25 0.  ]  j = L^R  repay: FD -0.163162585069 formula -0.163162585070 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.1  0.   0.25 0.  ]  j = S^N  repay: FD -0.170728425182 formula -0.170728425181 | default on R: FD -0.122574637923 formula -0.122574637923
+  Z0 = [0.1  0.   0.25 0.  ]  j = L^N  repay: FD -0.158811599439 formula -0.158811599437 | default on R: FD -0.114743993900 formula -0.114743993900
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = S^R  repay: FD -0.207409071969 formula -0.207409071969 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = L^R  repay: FD -0.187258684069 formula -0.187258684068 | default on R: FD  0.000000000000 formula  0.000000000000
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = S^N  repay: FD -0.198551745488 formula -0.198551745489 | default on R: FD -0.114614002959 formula -0.114614002959
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = L^N  repay: FD -0.183360489512 formula -0.183360489512 | default on R: FD -0.107369895139 formula -0.107369895139
+
+Part 2. Envelope of the default choice in period 1
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = S^R  FD -0.200006350350  sum_A P(A) dV^A -0.200006350350  diff -9.3e-14
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = L^R  FD -0.180961455629  sum_A P(A) dV^A -0.180961455627  diff -1.7e-12
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = S^N  FD -0.212395487571  sum_A P(A) dV^A -0.212395487570  diff -1.1e-12
+  Z0 = [0.2  0.05 0.15 0.1 ]  j = L^N  FD -0.194338308918  sum_A P(A) dV^A -0.194338308919  diff  1.1e-12
+  Z0 = [0.1  0.   0.25 0.  ]  j = S^R  FD -0.168558318462  sum_A P(A) dV^A -0.168558318462  diff  5.1e-13
+  Z0 = [0.1  0.   0.25 0.  ]  j = L^R  FD -0.154743985146  sum_A P(A) dV^A -0.154743985147  diff  6.2e-13
+  Z0 = [0.1  0.   0.25 0.  ]  j = S^N  FD -0.168243863728  sum_A P(A) dV^A -0.168243863727  diff -1.2e-12
+  Z0 = [0.1  0.   0.25 0.  ]  j = L^N  FD -0.156537870199  sum_A P(A) dV^A -0.156537870197  diff -1.6e-12
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = S^R  FD -0.185138441289  sum_A P(A) dV^A -0.185138441288  diff -6.0e-13
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = L^R  FD -0.167151709214  sum_A P(A) dV^A -0.167151709213  diff -9.2e-13
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = S^N  FD -0.189538897370  sum_A P(A) dV^A -0.189538897370  diff  5.1e-13
+  Z0 = [0.05 0.15 0.05 0.2 ]  j = L^N  FD -0.175200969553  sum_A P(A) dV^A -0.175200969552  diff -7.2e-13
+
+Part 3. The margin along swaps (left: derivative of the period-0 value; right: formula)
+  Z0 = [0.2  0.05 0.15 0.1 ]  real_lengthening      dV/dtheta  0.000214718075  incentive  0.000214718075  hedging -0.000000000000  sum  0.000214718075  diff -2.8e-13
+  Z0 = [0.2  0.05 0.15 0.1 ]  nominal_lengthening   dV/dtheta -0.000235950164  incentive -0.000662331081  hedging  0.000426380916  sum -0.000235950166  diff  1.4e-12
+  Z0 = [0.2  0.05 0.15 0.1 ]  mix_real_to_nominal   dV/dtheta -0.002940489146  incentive -0.024976069461  hedging  0.022035580317  sum -0.002940489145  diff -1.6e-12
+  Z0 = [0.1  0.   0.25 0.  ]  real_lengthening      dV/dtheta -0.000009791058  incentive -0.000009791058  hedging -0.000000000000  sum -0.000009791058  diff -5.2e-13
+  Z0 = [0.1  0.   0.25 0.  ]  nominal_lengthening   dV/dtheta -0.000004846899  incentive -0.000018593172  hedging  0.000013746273  sum -0.000004846899  diff -5.8e-13
+  Z0 = [0.1  0.   0.25 0.  ]  mix_real_to_nominal   dV/dtheta  0.002448575678  incentive -0.000003125296  hedging  0.002451700974  sum  0.002448575678  diff -1.7e-13
+  Z0 = [0.05 0.15 0.05 0.2 ]  real_lengthening      dV/dtheta  0.000620448423  incentive  0.000620448423  hedging -0.000000000000  sum  0.000620448423  diff  8.1e-14
+  Z0 = [0.05 0.15 0.05 0.2 ]  nominal_lengthening   dV/dtheta -0.000159528645  incentive -0.000265266733  hedging  0.000105738089  sum -0.000159528644  diff -5.8e-13
+  Z0 = [0.05 0.15 0.05 0.2 ]  mix_real_to_nominal   dV/dtheta  0.003272316745  incentive -0.005647159501  hedging  0.008919476246  sum  0.003272316745  diff  4.7e-13
+
+Part 4. Real debt, repaid in one branch only: no hedging term, P_1 and V_1 unchanged, no own benefit
+  Z0 = [0.2  0.05 0.15 0.1 ]  H_0 = -0.0e+00   dP_1 =  0.0e+00   dV_1(repay) =  1.2e-13   d q0(S^R) = -9.3e-13
+  Z0 = [0.1  0.   0.25 0.  ]  H_0 = -0.0e+00   dP_1 = -8.3e-12   dV_1(repay) =  1.2e-13   d q0(S^R) = -3.7e-12
+  Z0 = [0.05 0.15 0.05 0.2 ]  H_0 = -0.0e+00   dP_1 =  9.3e-12   dV_1(repay) = -6.9e-13   d q0(S^R) =  9.3e-12
+
+Part 5. Nominal debt, repaid in both branches: the hedging term as a covariance
+  Z0 = [0.2  0.05 0.15 0.1 ]  P1 = 0.8095  gamma_1 (repay, default on R) = (0.2471, 0.1219)  q_1^N = (0.9124, 0.9364)
+      H_0 =  0.000426380916   -beta sum(w) Cov_w =  0.000426380916
+      two-branch formulas: nominal lengthening  0.000426380916   mix  0.022035580317 (H_0 along the mix  0.022035580317)
+  Z0 = [0.1  0.   0.25 0.  ]  P1 = 0.9484  gamma_1 (repay, default on R) = (0.1777, 0.1262)  q_1^N = (0.9302, 0.9361)
+      H_0 =  0.000013746273   -beta sum(w) Cov_w =  0.000013746273
+      two-branch formulas: nominal lengthening  0.000013746273   mix  0.002451700974 (H_0 along the mix  0.002451700974)
+  Z0 = [0.05 0.15 0.05 0.2 ]  P1 = 0.8926  gamma_1 (repay, default on R) = (0.2074, 0.1177)  q_1^N = (0.9235, 0.9368)
+      H_0 =  0.000105738089   -beta sum(w) Cov_w =  0.000105738089
+      two-branch formulas: nominal lengthening  0.000105738089   mix  0.008919476246 (H_0 along the mix  0.008919476246)
+
+Part 6. The optimal issue
+  start [0.2, 0.05, 0.15, 0.1] -> [-0.034286  0.093922  0.036483  0.124506]  V0 = -0.01534892878260
+  start [0.1, 0.0, 0.2, 0.1] -> [-0.034286  0.093922  0.036483  0.124505]  V0 = -0.01534892878260
+  start [0.0, 0.1, 0.1, 0.1] -> [-0.034286  0.093922  0.036483  0.124505]  V0 = -0.01534892878260
+  optimum Z0 = (S^R, L^R, S^N, L^N) = [-0.034286  0.093922  0.036483  0.124505]
+  prices q0 = [0.921952 0.853312 0.935578 0.881197]   P1 = 0.970476
+  maturity m^R = L^R/D^R = 1.5749   m^N = L^N/D^N = 0.7734
+  market value of real debt 0.048535, of nominal debt 0.143846, nominal share 0.7477
+  period 1, repay all:          h1 = 0.984709  D1^R = 0.022186  D1^N = 0.084239  gamma = 0.104164  q1^N = 0.941803
+  period 1, default on real:    h1 = 0.988422  D1^N = 0.078828  gamma = 0.077830  q1^N = 0.944239
+  real_lengthening     margin  1.14e-10  = benefit  0.000005 + dilution -0.000005 + hedging -0.000000
+  nominal_lengthening  margin -9.20e-11  = benefit  0.000020 + dilution -0.000022 + hedging  0.000002
+  mix_real_to_nominal  margin  1.44e-10  = benefit -0.000753 + dilution  0.000023 + hedging  0.000730
+
+Part 6b. The optimal issue when issues must be nonnegative
+  optimum Z0 = [0.       0.057383 0.077468 0.080501]  V0 = -0.01534915234972
+  maturity m^R = 1.0000   m^N = 0.5096   nominal share of market value 0.7455   P1 = 0.970400
+  real_lengthening     margin  1.21e-05  = benefit  0.000006 + dilution  0.000006 + hedging -0.000000   d h1(repay)/dtheta  0.000404
+  nominal_lengthening  margin -2.81e-11  = benefit  0.000019 + dilution -0.000021 + hedging  0.000002   d h1(repay)/dtheta  0.001131
+  mix_real_to_nominal  margin  1.33e-05  = benefit -0.000747 + dilution  0.000014 + hedging  0.000746   d h1(repay)/dtheta -0.092310
+  (at a bound the margin along a swap that leaves the bound need not be zero)
+  all-short real issue with the same nominal issue: margin of the real lengthening  2.177e-04, d h1(repay)  0.000096

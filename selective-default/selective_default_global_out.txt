@@ -1,0 +1,41 @@
+(a) Global check of the period-1 and period-2 problems
+  issue [0.       0.057383 0.077468 0.080501]  (reported optimum, nonnegative issues)
+    repay branch:    first-order solution V = -0.010518856003 at (h, D1R, D1N) = [0.984687 0.021349 0.084581]
+                     global search      V = -0.010518856003 at [0.984687 0.021349 0.084581]   grid max -0.010603196744   gap 6.94e-18
+    default on real: first-order solution V = -0.005987278815 at (h, D1N) = [0.988468 0.078279]
+                     global search      V = -0.005987278815 at [0.988468 0.078279]   grid max -0.005990885078   gap 0.00e+00
+    period 2 (repay all, at the period-1 choice): first-order V = -0.005571391993  grid max over h in [0.3, 3] = -0.005571392528  gap -5.36e-10
+  issue [-0.034286  0.093922  0.036483  0.124505]  (reported optimum, negative issues allowed)
+    repay branch:    first-order solution V = -0.010517384037 at (h, D1R, D1N) = [0.984709 0.022186 0.084239]
+                     global search      V = -0.010517384037 at [0.984709 0.022186 0.084239]   grid max -0.010607817052   gap 6.94e-18
+    default on real: first-order solution V = -0.006030889211 at (h, D1N) = [0.988422 0.078828]
+                     global search      V = -0.006030889211 at [0.988422 0.078828]   grid max -0.006033236371   gap 1.73e-18
+    period 2 (repay all, at the period-1 choice): first-order V = -0.005623900201  grid max over h in [0.3, 3] = -0.005623900563  gap -3.63e-10
+
+(b) The mix against one denomination alone (period-0 value V0, higher is better)
+  nonnegative issues
+    mix           Z0 = [0.       0.057383 0.077468 0.080501]  V0 = -0.015349152350  P1 = 0.9704  T0 = 0.10762
+    real only     Z0 = [0.206176 0.       0.       0.      ]  V0 = -0.015751829759  P1 = 0.9586  T0 = 0.11225
+    nominal only  Z0 = [0.       0.       0.192664 0.014025]  V0 = -0.015402334115  P1 = 0.9777  T0 = 0.10836
+    gain of the mix over real only    4.027e-04
+    gain of the mix over nominal only 5.318e-05
+  negative issues allowed
+    mix           Z0 = [-0.034286  0.093922  0.036483  0.124505]  V0 = -0.015348928783  P1 = 0.9705  T0 = 0.10762
+    real only     Z0 = [0.206176 0.       0.       0.      ]  V0 = -0.015751829759  P1 = 0.9586  T0 = 0.11225
+    nominal only  Z0 = [0.       0.       0.192664 0.014025]  V0 = -0.015402334115  P1 = 0.9777  T0 = 0.10836
+    gain of the mix over real only    4.029e-04
+    gain of the mix over nominal only 5.341e-05
+
+(a, continued) Global check at the best one-denomination issues (nonnegative case)
+  issue [0.206176 0.       0.       0.      ]  (best real-only issue)
+    repay branch:    first-order solution V = -0.010622104552 at (h, D1R, D1N) = [1.       0.02262  0.083552]
+                     global search      V = -0.010622104552 at [1.       0.02262  0.083552]   grid max -0.010663317272   gap 5.20e-18
+    default on real: first-order solution V = -0.000000000000 at (h, D1N) = [1. 0.]
+                     global search      V = -0.000000000000 at [1. 0.]   grid max -0.000000000000   gap 0.00e+00
+    period 2 (repay all, at the period-1 choice): first-order V = -0.005597822481  grid max over h in [0.3, 3] = -0.005597822587  gap -1.05e-10
+  issue [0.       0.       0.192664 0.014025]  (best nominal-only issue)
+    repay branch:    first-order solution V = -0.010364832488 at (h, D1R, D1N) = [0.979836 0.018897 0.085047]
+                     global search      V = -0.010364832488 at [0.979836 0.018897 0.085047]   grid max -0.010394663784   gap 3.47e-18
+    default on real: first-order solution V = -0.010695459669 at (h, D1N) = [0.979802 0.103572]
+                     global search      V = -0.010695459669 at [0.979802 0.103572]   grid max -0.010707107401   gap 3.47e-18
+    period 2 (repay all, at the period-1 choice): first-order V = -0.005364077771  grid max over h in [0.3, 3] = -0.005364078846  gap -1.08e-09

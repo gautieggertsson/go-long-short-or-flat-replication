@@ -1,0 +1,7 @@
+PASS  first-order condition of the period-1 government holds at c_1/c_2 = [(A + S0)/(A + L0)]^(1/2) (theta_2/theta_1)^(1/2)
+PASS  second-order condition holds there
+PASS  the price is lower in the high state, and the ratio of the two prices rises toward one as rho rises
+PASS  rho = 1: the price is the same in both states at every issue (S0, L0)
+
+4 of 4 checks passed
+ALL CHECKS PASSED

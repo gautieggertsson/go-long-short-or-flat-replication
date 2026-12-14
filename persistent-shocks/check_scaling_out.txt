@@ -1,0 +1,6 @@
+sigma_hat^2 at rho=0: 0.10973
+rho=0.00 scale=1.0000 formula m0=1.02646 pv.py lead=1.02646 diff=2.2e-16
+rho=0.25 scale=0.8030 formula m0=1.00747 pv.py lead=1.00748 diff=-5.3e-06
+rho=0.50 scale=0.6695 formula m0=0.99458 pv.py lead=0.99458 diff=1.7e-06
+rho=0.75 scale=0.5730 formula m0=0.98525 pv.py lead=0.98525 diff=3.9e-06
+rho=1.00 scale=0.5000 formula m0=0.97819 pv.py lead=0.97819 diff=2.2e-06

@@ -1,0 +1,63 @@
+(R1) period-1 closed form against direct maximization over D_1
+  ok    S0=0.2, L0=0.1, omega=(1.3,1.1) max error 3.94e-31
+  ok       gamma_1 = omega_1 c_1/b_1 = -dV1/dS0 and -dV1/dL0 = gamma_1 q_1 
+  ok    S0=0.1, L0=0.3, omega=(0.8,0.9) max error 3.94e-31
+  ok       gamma_1 = omega_1 c_1/b_1 = -dV1/dS0 and -dV1/dL0 = gamma_1 q_1 
+  ok    S0=-0.1, L0=0.2, omega=(1.1,1.05) max error 3.94e-31
+  ok       gamma_1 = omega_1 c_1/b_1 = -dV1/dS0 and -dV1/dL0 = gamma_1 q_1 
+  ok    S0=0.15, L0=0.15, omega=(1.0,1.0) max error 3.94e-31
+  ok       gamma_1 = omega_1 c_1/b_1 = -dV1/dS0 and -dV1/dL0 = gamma_1 q_1 
+(R2) margin = benefit + dilution + hedging term, at issues away from the optimum
+  ok    S0=0.2, L0=0.1, sigma=0.3, rho=0.4 errors 1.5e-31, 1.8e-32, 1.4e-31
+  ok    S0=0.05, L0=0.25, sigma=0.2, rho=0.0 errors 1.8e-31, 4.9e-32, 1.4e-31
+  ok    S0=0.3, L0=0.3, sigma=0.4, rho=0.8 errors 1.2e-31, 9.9e-32, 4.9e-32
+  ok    S0=0.1, L0=0.15, sigma=0.1, rho=0.5 errors 1.7e-32, 3.1e-33, 6.5e-33
+(R3) signs on a grid: D q_0^S > 0, H_0 > 0, margin > 0 when S_0 >= L_0
+  ok    432 grid points (0 violations)
+(R4) no shock: S_0 = L_0 = B, c_1 = c_2 = z = y + B
+  ok    omega_0=1.5 B=0.074915
+  ok    omega_0=2.0 B=0.138071
+  ok    omega_0=4.0 B=0.333333
+(R4b) at the flat issue (B, B): c_0 = z/sqrt(omega_0), D q_0^S = c_0/(2 z^2), incentive = (S_0 - L_0)/(2z),
+      H_0/sigma^2 -> (1 - rho^2)/4, and gamma_1 higher, q_1 lower in the high state
+  ok    c_0 and D q_0^S at sigma = 0 
+  ok    coefficient of S_0 - L_0 is 1/(2z) 
+  ok    rho=0: H_0/sigma^2 = 0.25000013 vs 0.25 
+  ok    rho=0: gamma_1 higher and q_1 lower in the high state 
+  ok    rho=0.5: H_0/sigma^2 = 0.18750013 vs 0.1875 
+  ok    rho=0.5: gamma_1 higher and q_1 lower in the high state 
+  ok    rho=0.9: H_0/sigma^2 = 0.047500044 vs 0.04749999999999999 
+  ok    rho=0.9: gamma_1 higher and q_1 lower in the high state 
+(R5) with the shock: L_0* > S_0* and L_0* - S_0* = z (1 - rho^2) sigma^2 / 2 + o(sigma^2)
+  ok    rho=0, sigma=0.2: L0 > S0 L0-S0=0.023, formula 0.02276, ratio 1.0107
+  ok    rho=0, sigma=0.1: L0 > S0 L0-S0=0.005705, formula 0.00569, ratio 1.0026
+  ok    rho=0, sigma=0.05: L0 > S0 L0-S0=0.001424, formula 0.001423, ratio 1.0007
+  ok    rho=0, sigma=0.025: L0 > S0 L0-S0=0.0003557, formula 0.0003556, ratio 1.0002
+  ok    rho=0: ratio -> 1 as sigma -> 0 
+  ok    rho=0.4, sigma=0.2: L0 > S0 L0-S0=0.01951, formula 0.01912, ratio 1.0202
+  ok    rho=0.4, sigma=0.1: L0 > S0 L0-S0=0.004804, formula 0.00478, ratio 1.005
+  ok    rho=0.4, sigma=0.05: L0 > S0 L0-S0=0.001196, formula 0.001195, ratio 1.0012
+  ok    rho=0.4, sigma=0.025: L0 > S0 L0-S0=0.0002988, formula 0.0002987, ratio 1.0003
+  ok    rho=0.4: ratio -> 1 as sigma -> 0 
+  ok    rho=0.8, sigma=0.2: L0 > S0 L0-S0=0.008469, formula 0.008194, ratio 1.0335
+  ok    rho=0.8, sigma=0.1: L0 > S0 L0-S0=0.002065, formula 0.002049, ratio 1.0082
+  ok    rho=0.8, sigma=0.05: L0 > S0 L0-S0=0.0005132, formula 0.0005121, ratio 1.002
+  ok    rho=0.8, sigma=0.025: L0 > S0 L0-S0=0.0001281, formula 0.000128, ratio 1.0005
+  ok    rho=0.8: ratio -> 1 as sigma -> 0 
+  ok    rho=0.98, sigma=0.2: L0 > S0 L0-S0=0.0009381, formula 0.0009014, ratio 1.0408
+  ok    rho=0.98, sigma=0.1: L0 > S0 L0-S0=0.0002276, formula 0.0002253, ratio 1.0099
+  ok    rho=0.98, sigma=0.05: L0 > S0 L0-S0=5.647e-5, formula 5.633e-5, ratio 1.0025
+  ok    rho=0.98, sigma=0.025: L0 > S0 L0-S0=1.409e-5, formula 1.408e-5, ratio 1.0006
+  ok    rho=0.98: ratio -> 1 as sigma -> 0 
+(R6) rho = 1: hedging term zero at every issue; fixed present value factor (1 - rho)/(1 + rho)
+  ok    S0=0.2, L0=0.1, sigma=0.3 H0=-1.25e-31
+  ok    S0=0.05, L0=0.25, sigma=0.2 H0=1.65e-31
+  ok    rho=0.25: tilt ratio vs (1-rho)/(1+rho) 0.59999 vs 0.6
+  ok    rho=0.5: tilt ratio vs (1-rho)/(1+rho) 0.33332 vs 0.33333
+  ok    rho=0.75: tilt ratio vs (1-rho)/(1+rho) 0.14285 vs 0.14286
+(R7) numbers in the text: omega_0 = 2, y = 1, rho = 0
+  ok    sigma=0: m0* = 0.5 (quoted 0.50)
+  ok    sigma=0.1: m0* = 0.51032 (quoted 0.51)
+  ok    sigma=0.2: m0* = 0.54147 (quoted 0.54)
+
+52 passed, 0 failed

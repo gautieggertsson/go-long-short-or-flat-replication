@@ -1,0 +1,163 @@
+====================================================================================================
+PART A  symbolic derivations
+====================================================================================================
+A1. Route 1 (Slutsky matrix).  (Sigma_1)_hD/(Sigma_1)_DD - formula = 0
+   PASS  A1 Slutsky-matrix route gives the formula of Lemma 3
+   PASS  A1 (Sigma_1)_DD = (u_hh + 2W u_Th + W^2 u_TT)/det of the reduced Hessian
+A2. Route 2 (demand for repayment).  dh/dD1 - formula = 0
+   PASS  A2 two-stage route gives the same formula
+   PASS  A2 income effect dh/dP = (u_Th + W u_TT)/(u_hh + 2W u_Th + W^2 u_TT)
+A3. Period 2.  dh2/dD1 - formula = 0
+   PASS  A3 dq1/dD1 = -beta[gamma2 - h2(u_Th + D1 u_TT)]/[-(u_hh + 2 D1 u_Th + D1^2 u_TT)]
+   PASS  A4 u_Th + W u_TT = gamma d(u_h/(-u_T))/dT where W = u_h/(-u_T)
+   PASS  A5 separable payoff: u_Th + W u_TT = -W b"(T)
+   PASS  A5 resource cost u = U(y - T - k(h)): u_h/(-u_T) = -k'(h), independent of T
+   PASS  A5 resource cost: u_Th + W u_TT = 0 at every optimum
+   PASS  A5 output-cost haircut: u_h/(-u_T) = 2 chi y (1-h)
+   PASS  A5 output-cost haircut: u_Th + W u_TT = 0
+   PASS  A5 output-cost haircut: gamma/[-(u_hh + 2W u_Th + W^2 u_TT)] = 1/(2 chi y)
+   PASS  A5 quadratic loss (21): u_Th + W u_TT = -lambda_T W
+   PASS  A5 weight a(T): u_Th + W u_TT = W[lambda_T(e_a - 1) + (lambda_pi/2)(Pi-1)^2(a'^2/a - a")]
+
+====================================================================================================
+PART B  numerical check of the response of the period-1 government (50 digits, no approximation)
+====================================================================================================
+
+B1. Nominal example, quadratic loss (21), eta = 0.1 (the condition holds: u_Th + W1 u_TT = -eta W1 < 0)
+nominal, loss (21)                 L0=   0.0 W1=    0.34 h1= 0.99419168  u_Th+W1u_TT=      -0.034  q1'=  -0.032161  dD1= 0.00304316  dh1 num=   9.304976693e-5  Lemma 3=   9.304976693e-5
+   PASS  nominal, loss (21), L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+nominal, loss (21)                 L0=  0.26 W1= 0.34623 h1= 0.99400672  u_Th+W1u_TT=   -0.034623  q1'=  -0.032861  dD1= 0.00314053  dh1 num=   9.893258799e-5  Lemma 3=   9.893258799e-5
+   PASS  nominal, loss (21), L0=0.26: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+nominal, loss (21)                 L0= -0.27 W1= 0.34427 h1= 0.99402177  u_Th+W1u_TT=   -0.034427  q1'=  -0.032393  dD1= 0.00313029  dh1 num=   9.542376928e-5  Lemma 3=   9.542376928e-5
+   PASS  nominal, loss (21), L0=-0.27: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+   PASS  B1 benefit positive at the all-short issue and at L0 > 0
+   PASS  B1 u_Th + W1 u_TT = -lambda_T W1 exactly
+
+B2. Nominal example at eta = 1e-4 against part 2 of Proposition 5 (leading order)
+nominal, eta = 1e-4                L0=   0.0 W1=    0.34 h1= 0.99999407  u_Th+W1u_TT=     -3.4e-5  q1'= -3.3127e-5  dD1= 3.11798e-6  dh1 num=   1.00705076e-10  Lemma 3=   1.00705076e-10
+   PASS  nominal, eta = 1e-4, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      dPi1 num -1.0070627e-10  Prop. 5 -1.0071202e-10   dD1 num 3.1179796e-6  Prop. 5 3.1180192e-6
+   PASS  B2 L0=0: responses equal those of Proposition 5 up to O(eta)
+nominal, eta = 1e-4                L0=  0.26 W1=   0.347 h1= 0.99999383  u_Th+W1u_TT=    -3.47e-5  q1'= -3.3809e-5  dD1= 3.24766e-6  dh1 num=  1.070540159e-10  Lemma 3=  1.070540159e-10
+   PASS  nominal, eta = 1e-4, L0=0.26: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      dPi1 num -1.0705534e-10  Prop. 5 -1.0706165e-10   dD1 num 3.2476575e-6  Prop. 5 3.2477444e-6
+   PASS  B2 L0=0.26: responses equal those of Proposition 5 up to O(eta)
+nominal, eta = 1e-4                L0= -0.27 W1=  0.3435 h1= 0.99999395  u_Th+W1u_TT=   -3.435e-5  q1'= -3.3468e-5  dD1= 3.18253e-6  dh1 num=  1.038466944e-10  Lemma 3=  1.038466944e-10
+   PASS  nominal, eta = 1e-4, L0=-0.27: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      dPi1 num -1.0384795e-10  Prop. 5 -1.0385405e-10   dD1 num 3.18253e-6  Prop. 5 3.182527e-6
+   PASS  B2 L0=-0.27: responses equal those of Proposition 5 up to O(eta)
+
+B3. Chosen haircut, separable cost: loss (21) with delta = 1 - h in place of Pi - 1 (first case of B.5)
+haircut, separable cost            L0=   0.0 W1=    0.34 h1= 0.99408959  u_Th+W1u_TT=      -0.034  q1'=  -0.032733  dD1= 0.00309728  dh1 num=   9.801224573e-5  Lemma 3=   9.801224573e-5
+   PASS  haircut, separable cost, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+haircut, separable cost            L0=  0.26 W1= 0.34623 h1= 0.99389872  u_Th+W1u_TT=   -0.034623  q1'=  -0.033473  dD1= 0.00319916  dh1 num=  0.0001044350761  Lemma 3=  0.0001044350761
+   PASS  haircut, separable cost, L0=0.26: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+haircut, separable cost            L0= -0.27 W1= 0.34428 h1= 0.99391288  u_Th+W1u_TT=   -0.034428  q1'=  -0.032975  dD1= 0.00318652  dh1 num=  0.0001006067617  Lemma 3=  0.0001006067617
+   PASS  haircut, separable cost, L0=-0.27: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+   PASS  B3 benefit positive at the all-short issue and at L0 > 0
+
+B4. Chosen haircut, output cost: u = log(y - T - chi y delta^2), y = 1, chi = 2 (second case of B.5)
+haircut, output cost               L0=   0.0 W1=    0.34 h1=      0.915  u_Th+W1u_TT=         0.0  q1'=    -0.2375  dD1=  0.0995263  dh1 num=  -9.84243246e-20  Lemma 3=              0.0
+   PASS  haircut, output cost, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+haircut, output cost               L0=  0.26 W1= 0.33603 h1= 0.91599261  u_Th+W1u_TT=         0.0  q1'=    -0.2375  dD1=  0.0940782  dh1 num=   0.001452331745  Lemma 3=   0.001452331745
+   PASS  haircut, output cost, L0=0.26: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+haircut, output cost               L0= -0.27 W1= 0.35197 h1= 0.91200638  u_Th+W1u_TT=         0.0  q1'=    -0.2375  dD1=   0.105361  dh1 num=   -0.00168906449  Lemma 3=   -0.00168906449
+   PASS  haircut, output cost, L0=-0.27: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+   PASS  B4 u_Th + W1 u_TT = 0 at every issue
+   PASS  B4 benefit zero at the all-short issue
+   PASS  B4 L0=0: delta1 = W1/(2 chi y) and dh1 = -(L0/(2 chi y)) dq1, as in Appendix B.5
+   PASS  B4 L0=0.26: delta1 = W1/(2 chi y) and dh1 = -(L0/(2 chi y)) dq1, as in Appendix B.5
+   PASS  B4 L0=-0.27: delta1 = W1/(2 chi y) and dh1 = -(L0/(2 chi y)) dq1, as in Appendix B.5
+   PASS  B4 q1' = -beta/(2 chi y)
+   PASS  B4 with u_Th + W1 u_TT = 0 the response of h1 has the sign of L0: positive at L0 > 0, negative at L0 < 0 (part 2 of the lemma)
+
+B5. Inflation cost a(T)(Pi-1)^2 with a(T) = T^e, all-short issue, eta = 0.001:
+    sign of the benefit against 1 - e (leading order) and against the exact u_Th + W1 u_TT
+         e    u_Th+W1u_TT          q1'          dD1          dh1 num          Lemma 3   benefit
+   PASS  a(T)=T^0, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+         0       -0.00034 -0.000331182   3.11729e-5     1.0063175e-8     1.0063175e-8   positive
+   PASS  a(T)=T^0.5, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       0.5   -0.000169976 -0.000594717   5.59789e-5    2.16267106e-8    2.16267106e-8   positive
+   PASS  a(T)=T^0.9, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       0.9    -3.39148e-5 -0.000876836    8.2533e-5    1.27900922e-8    1.27900922e-8   positive
+   PASS  a(T)=T^0.99, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      0.99    -3.29039e-6 -0.000942073    8.8673e-5    1.56007913e-9    1.56007913e-9   positive
+   PASS  a(T)=T^1, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+         1     1.12674e-7 -0.000949173   8.93411e-5  -5.47730009e-11  -5.47730009e-11   negative
+   PASS  a(T)=T^1.01, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      1.01     3.51581e-6  -0.00095623   9.00053e-5   -1.75214567e-9   -1.75214567e-9   negative
+   PASS  a(T)=T^1.1, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       1.1     3.41476e-5  -0.00101719   9.57428e-5   -2.11841688e-8   -2.11841688e-8   negative
+   PASS  a(T)=T^1.5, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       1.5    0.000170405  -0.00113592  0.000106913   -2.37575064e-7   -2.37575064e-7   negative
+   PASS  a(T)=T^1.9, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       1.9    0.000307036 -0.000456526   4.29685e-5   -3.47348461e-7   -3.47348461e-7   negative
+   PASS  a(T)=T^2.1, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       2.1    0.000375631  0.000647003  -6.09032e-5    8.58315704e-7    8.58315704e-7   positive
+   PASS  a(T)=T^2.5, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+       2.5    0.000513981   0.00649014   -0.0006116    2.42809799e-5    2.42809799e-5   positive
+   PASS  B5 exact rule: sign of the benefit at L0 = 0 is the sign of (u_Th + W1 u_TT) dq1/dD1
+   PASS  B5 leading order: with q1' < 0 the benefit has the sign of 1 - e, for e away from 1 by more than O(eta)
+   PASS  B5 leading order: q1' < 0 if and only if e < 2
+
+B6. Other weights at eta = 0.1: a = 1 + 3T (elasticity below one) and a = (1 + zT)^2
+a = 1+3T                           L0=   0.0 W1=    0.34 h1= 0.99615442  u_Th+W1u_TT=   -0.022329  q1'=  -0.017749  dD1= 0.00167377  dh1 num=   2.262942933e-5  Lemma 3=   2.262942933e-5
+   PASS  a = 1+3T, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      elasticity of a at T1: 0.34282   benefit positive
+   PASS  B6 a = 1+3T: benefit positive iff u_Th + W1 u_TT < 0 (q1' < 0 here)
+a = (1+3T)^2                       L0=   0.0 W1=    0.34 h1= 0.99746143  u_Th+W1u_TT=   -0.010662  q1'= -0.0093106  dD1=0.000876686  dh1 num=   3.771682464e-6  Lemma 3=   3.771682464e-6
+   PASS  a = (1+3T)^2, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      elasticity of a at T1: 0.68582   benefit positive
+   PASS  B6 a = (1+3T)^2: benefit positive iff u_Th + W1 u_TT < 0 (q1' < 0 here)
+a = (1+20T)^2                      L0=   0.0 W1=    0.34 h1= 0.99970563  u_Th+W1u_TT=    0.018853  q1'=-0.00036656  dD1= 3.44992e-5  dh1 num=  -3.068346719e-8  Lemma 3=  -3.068346719e-8
+   PASS  a = (1+20T)^2, L0=0.0: dh1 matches Lemma 3; q1' matches the period-2 formula; Lemma 2(b) matches; q1 + S1 q1' = beta gamma2 h2/gamma1 > 0; sign dD1 = -sign q1'
+      elasticity of a at T1: 1.5541   benefit negative
+   PASS  B6 a = (1+20T)^2: benefit positive iff u_Th + W1 u_TT < 0 (q1' < 0 here)
+
+====================================================================================================
+PART C  the margin dV0hat/dm0 from the full equilibrium (level of debt optimized at each maturity)
+====================================================================================================
+
+C1. Nominal example, loss (21), eta = 0.1 (epsilon = 0.025): the margin is positive at the all-short issue
+nominal, loss (21)         m0=   0.0 D0=  0.33914 h1= 0.9942205  dV0hat/dm0 num=   1.7705504e-7  benefit+dilution=   1.7705504e-7 (benefit 1.77055e-7, dilution 0.0)  closed form=1.7705504e-7
+   PASS  nominal, loss (21), m0=0.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+nominal, loss (21)         m0=   0.5 D0= 0.348343 h1= 0.9942364  dV0hat/dm0 num=   8.7646946e-8  benefit+dilution=   8.7646946e-8 (benefit 1.87987e-7, dilution -1.0034e-7)  closed form=8.7646946e-8
+   PASS  nominal, loss (21), m0=0.5: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+nominal, loss (21)         m0=  0.92 D0= 0.356469 h1= 0.9942507  dV0hat/dm0 num=  5.4453991e-11  benefit+dilution=  5.4453991e-11 (benefit 1.97943e-7, dilution -1.97888e-7)  closed form=5.4453991e-11
+   PASS  nominal, loss (21), m0=0.92: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+nominal, loss (21)         m0=   1.0 D0= 0.358059 h1= 0.9942536  dV0hat/dm0 num=  -1.8069592e-8  benefit+dilution=  -1.8069592e-8 (benefit 1.99925e-7, dilution -2.17995e-7)  closed form=-1.8069592e-8
+   PASS  nominal, loss (21), m0=1.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+   PASS  C1 margin positive at m0 = 0 and 0.5, negative at m0 = 1 (optimum interior, table 3 gives 0.920)
+   PASS  C1 at m0 = 0 the margin is the benefit alone
+
+C2. Chosen haircut, separable cost, eta = 0.1: same verdict as the nominal example
+haircut, separable cost    m0=   0.0 D0= 0.339043 h1= 0.9941227  dV0hat/dm0 num=   1.8619898e-7  benefit+dilution=   1.8619898e-7 (benefit 1.86199e-7, dilution 0.0)  closed form=1.8619898e-7
+   PASS  haircut, separable cost, m0=0.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+haircut, separable cost    m0=   0.5 D0= 0.348248 h1= 0.9941395  dV0hat/dm0 num=    9.393817e-8  benefit+dilution=    9.393817e-8 (benefit 1.97747e-7, dilution -1.03809e-7)  closed form=9.393817e-8
+   PASS  haircut, separable cost, m0=0.5: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+haircut, separable cost    m0=   1.0 D0= 0.357967 h1= 0.9941575  dV0hat/dm0 num=  -1.5257814e-8  benefit+dilution=  -1.5257814e-8 (benefit 2.10361e-7, dilution -2.25619e-7)  closed form=-1.5257814e-8
+   PASS  haircut, separable cost, m0=1.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+   PASS  C2 margin positive at m0 = 0 and 0.5, negative at m0 = 1
+
+C3. Chosen haircut, output cost (y = 1, chi = 2): the margin is gamma0 beta (1 - 2 delta1) L0 dq1/dm0
+haircut, output cost       m0=  -0.5 D0=  0.27142 h1= 0.9295321  dV0hat/dm0 num=   0.0009264484  benefit+dilution=   0.0009264484 (benefit -7.59954e-5, dilution 0.00100244)  closed form=0.0009264484
+   PASS  haircut, output cost, m0=-0.5: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+      delta1 = 0.0704679   gamma0 beta (1-2 delta1) L0 dq1/dm0 = 0.0009264484
+   PASS  C3 m0=-0.5: margin = gamma0 beta (1 - 2 delta1) L0 dq1/dm0
+haircut, output cost       m0=   0.0 D0= 0.282677 h1= 0.9293307  dV0hat/dm0 num=  4.4272112e-22  benefit+dilution= -9.7794517e-19 (benefit -9.77945e-19, dilution 0.0)  closed form=1.0683171e-44
+   PASS  haircut, output cost, m0=0.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+      delta1 = 0.0706693   gamma0 beta (1-2 delta1) L0 dq1/dm0 = 0.0
+   PASS  C3 m0=0: margin = gamma0 beta (1 - 2 delta1) L0 dq1/dm0
+haircut, output cost       m0=   0.5 D0= 0.294092 h1= 0.9295594  dV0hat/dm0 num=   -0.001106537  benefit+dilution=   -0.001106537 (benefit 9.07268e-5, dilution -0.00119726)  closed form=-0.001106537
+   PASS  haircut, output cost, m0=0.5: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+      delta1 = 0.0704406   gamma0 beta (1-2 delta1) L0 dq1/dm0 = -0.001106537
+   PASS  C3 m0=0.5: margin = gamma0 beta (1 - 2 delta1) L0 dq1/dm0
+haircut, output cost       m0=   1.0 D0= 0.305402 h1= 0.9303122  dV0hat/dm0 num=  -0.0024342957  benefit+dilution=  -0.0024342957 (benefit 0.000197113, dilution -0.00263141)  closed form=-0.0024342957
+   PASS  haircut, output cost, m0=1.0: finite difference of V0hat = benefit + dilution of (14) = closed form from Lemma 3
+      delta1 = 0.0696878   gamma0 beta (1-2 delta1) L0 dq1/dm0 = -0.0024342957
+   PASS  C3 m0=1.0: margin = gamma0 beta (1 - 2 delta1) L0 dq1/dm0
+   PASS  C3 margin positive below m0 = 0, zero at m0 = 0, negative above: the government goes short
+
+====================================================================================================
+78 of 78 checks passed
+ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+0 sigma/T0=0.0500 lead 1.02646 exact 1.02128 k/b=2.0000
+0.25 sigma/T0=0.0404 lead 1.00748 exact 1.00155 k/b=1.6061
+0.5 sigma/T0=0.0339 lead 0.99458 exact 0.98812 k/b=1.3390
+0.75 sigma/T0=0.0292 lead 0.98525 exact 0.97839 k/b=1.1460
+1 sigma/T0=0.0256 lead 0.97819 exact 0.97102 k/b=1.0000
+EXIT 0

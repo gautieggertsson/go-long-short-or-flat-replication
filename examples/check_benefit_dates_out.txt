@@ -1,0 +1,391 @@
+Lemma 3 at every date: four-period check. 110 digits. Tolerance of the identities: 1.0e-9 relative plus 1.0e-14 absolute.
+
+==============================================================================================================
+PAYOFF: quadratic loss (21), eta = 0.4, beta = 0.95
+==============================================================================================================
+ Date 1 (the next government is that of period 2)
+   no long-term debt inherited: Z_1 = (0.25, 0.0)   h2 = 0.9877240934  D2 = 0.126621085  W2 = 0.25
+      D h2 = 0.0005421398225   D D2 = 0.006403833482   D q2 = -0.000586223356   u_Th + W u_TT = -0.1
+      left side -0.00059713651289339   right side -0.00059713651289339   difference/scale 4.81e-19
+      PASS  quadratic loss (21), eta = 0.4, date 1, no long-term debt inherited: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 1, no long-term debt inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  quadratic loss (21), eta = 0.4, date 1, no long-term debt inherited: no point of a grid of 825 choices of the period-2 government does better than its solution
+   two-period bonds inherited: Z_1 = (0.1, 0.16)   h2 = 0.9877150726  D2 = 0.1281615531  W2 = 0.2510266717
+      D h2 = 0.0005574130717   D D2 = 0.006409697808   D q2 = -0.0005931921136   u_Th + W u_TT = -0.1004106687
+      left side -0.00061410631532032   right side -0.00061410631532032   difference/scale 5.27e-19
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period bonds inherited: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period bonds inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period bonds inherited: no point of a grid of 825 choices of the period-2 government does better than its solution
+   two-period claims held: Z_1 = (0.35, -0.1)   h2 = 0.9871335168  D2 = 0.128726628  W2 = 0.2556135701
+      D h2 = 0.0005689248915   D D2 = 0.006706439943   D q2 = -0.0006231167632   u_Th + W u_TT = -0.102245428
+      left side -0.00062945927026188   right side -0.00062945927026188   difference/scale 4.67e-19
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period claims held: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period claims held: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period claims held: no point of a grid of 825 choices of the period-2 government does better than its solution
+ Date 0 (the next government is that of period 1)
+   no long-term debt inherited: Z_0 = (0.33, 0.0, 0.0)
+      period 1: h1 = 0.9853784951  Z_1 = (0.0201585408, 0.2141777029)  W1 = 0.33  T1 = 0.1157734305   period 2: h2 = 0.9902675899  D2 = 0.114117886
+      u_Th + W u_TT = -0.132   coefficient on the left = -1.135265771
+      PASS  quadratic loss (21), eta = 0.4, date 0, no long-term debt inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  quadratic loss (21), eta = 0.4, date 0, no long-term debt inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0007430665991   pi_2'D Z_1 = 0.006986906488   D q1(S) = -0.0009218852417   D q1(L2) = -0.0007640143502   Z_0'D pi_1 = 0.0
+         left side -0.00084357807549016   right side -0.00084357807549016 = -0.00084357808 + 0.0   difference/scale 1.2e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period bonds inherited: Z_0 = (0.18, 0.16, 0.0)
+      period 1: h1 = 0.9854559152  Z_1 = (0.164520572, 0.06296969523)  W1 = 0.3304928339  T1 = 0.1149615889   period 2: h2 = 0.9900844333  D2 = 0.1140667997
+      u_Th + W u_TT = -0.1321971335   coefficient on the left = -1.134888762
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0007570184987   pi_2'D Z_1 = 0.006912608936   D q1(S) = -0.0009188819183   D q1(L2) = -0.0007597886376   Z_0'D pi_1 = -0.0001470211069
+         left side -0.00085913178656017   right side -0.00085913178656017 = -0.00085237107 + -6.760712e-6   difference/scale 1.24e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period claims held: Z_0 = (0.45, -0.12, 0.0)
+      period 1: h1 = 0.9846730162  Z_1 = (-0.09009123823, 0.3349352361)  W1 = 0.3371406357  T1 = 0.119044544   period 2: h2 = 0.9899944239  D2 = 0.1166920564
+      u_Th + W u_TT = -0.1348562543   coefficient on the left = -1.141804192
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period claims held: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period claims held: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.000775996354   pi_2'D Z_1 = 0.007349673913   D q1(S) = -0.0009816088378   D q1(L2) = -0.0008149593806   Z_0'D pi_1 = 0.0001177930605
+         left side -0.00088603589038173   right side -0.00088603589038173 = -0.00089164494 + 5.6090485e-6   difference/scale 1.2e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period claims held, swap into L2: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, two-period claims held, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two- and three-period bonds inherited: Z_0 = (0.12, 0.1, 0.13)
+      period 1: h1 = 0.9856227977  Z_1 = (0.09901777918, 0.1325875746)  W1 = 0.3296228555  T1 = 0.1138845612   period 2: h2 = 0.9900876876  D2 = 0.1145752567
+      u_Th + W u_TT = -0.1318491422   coefficient on the left = -1.133566532
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.000748714398   pi_2'D Z_1 = 0.006778666881   D q1(S) = -0.0009088803784   D q1(L2) = -0.0007451279144   Z_0'D pi_1 = -0.0001877546667
+         left side -0.00084871758354917   right side -0.00084871758354917 = -0.00084016464 + -8.5529431e-6   difference/scale 1.25e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = 0.0010773641   pi_2'D Z_1 = 0.009772004904   D q1(S) = -0.0007451279144   D q1(L2) = -0.001131920346   Z_0'D pi_1 = -0.0002216624364
+         left side -0.0012212638866769   right side -0.0012212638866769 = -0.0012111663 + -1.0097572e-5   difference/scale 1.74e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L2 to L3: D h1 = 0.0003697440878   pi_2'D Z_1 = 0.003365395982   D q1(S) = 0.0001138671127   D q1(L2) = -0.0004276899674   Z_0'D pi_1 = -4.421298449e-5
+         left side -0.00041912952326799   right side -0.00041912952326799 = -0.00041711545 + -2.0140705e-6   difference/scale -5.03e-20
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   time so far 17 s
+
+==============================================================================================================
+PAYOFF: inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, beta = 0.95
+==============================================================================================================
+ Date 1 (the next government is that of period 2)
+   no long-term debt inherited: Z_1 = (0.25, 0.0)   h2 = 0.9910060104  D2 = 0.1272409608  W2 = 0.25
+      D h2 = 0.0001873879415   D D2 = 0.004062491789   D q2 = -0.0002372715572   u_Th + W u_TT = -0.07227670985
+      left side -0.00027547437407331   right side -0.00027547437407331   difference/scale 3.75e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, no long-term debt inherited: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, no long-term debt inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, no long-term debt inherited: no point of a grid of 789 choices of the period-2 government does better than its solution
+   two-period bonds inherited: Z_1 = (0.1, 0.16)   h2 = 0.9909585896  D2 = 0.1285424894  W2 = 0.251287092
+      D h2 = 0.0001913410789   D D2 = 0.004061133685   D q2 = -0.0002385344951   u_Th + W u_TT = -0.07264137462
+      left side -0.0002814123642359   right side -0.0002814123642359   difference/scale 3.84e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period bonds inherited: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period bonds inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period bonds inherited: no point of a grid of 786 choices of the period-2 government does better than its solution
+   two-period claims held: Z_1 = (0.35, -0.1)   h2 = 0.9906560683  D2 = 0.1295622409  W2 = 0.2554515702
+      D h2 = 0.0001937237403   D D2 = 0.00422262415   D q2 = -0.0002491028278   u_Th + W u_TT = -0.07334813507
+      left side -0.000287355309749   right side -0.000287355309749   difference/scale 3.81e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period claims held: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period claims held: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period claims held: no point of a grid of 793 choices of the period-2 government does better than its solution
+ Date 0 (the next government is that of period 1)
+   no long-term debt inherited: Z_0 = (0.33, 0.0, 0.0)
+      period 1: h1 = 0.9890095994  Z_1 = (0.04837578934, 0.1853065424)  W1 = 0.33  T1 = 0.1154009285   period 2: h2 = 0.9925721165  D2 = 0.1146412964
+      u_Th + W u_TT = -0.09791735778   coefficient on the left = -1.459039988
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, no long-term debt inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, no long-term debt inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.000285999279   pi_2'D Z_1 = 0.004601556863   D q1(S) = -0.0003665088785   D q1(L2) = -0.0003220628174   Z_0'D pi_1 = 0.0
+         left side -0.00041728438471404   right side -0.00041728438471404 = -0.00041728438 + 0.0   difference/scale 8.02e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period bonds inherited: Z_0 = (0.18, 0.16, 0.0)
+      period 1: h1 = 0.9890072387  Z_1 = (0.1733764587, 0.05460361381)  W1 = 0.3308566396  T1 = 0.1150311319   period 2: h2 = 0.992477892  D2 = 0.114859637
+      u_Th + W u_TT = -0.0982524486   coefficient on the left = -1.458038374
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0002897672822   pi_2'D Z_1 = 0.004556002218   D q1(S) = -0.000363816155   D q1(L2) = -0.0003194795505   Z_0'D pi_1 = -5.82105848e-5
+         left side -0.0004224918169615   right side -0.0004224918169615 = -0.00041980262 + -2.689199e-6   difference/scale 8.01e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period claims held: Z_0 = (0.45, -0.12, 0.0)
+      period 1: h1 = 0.9885848011  Z_1 = (-0.04554118132, 0.2888440577)  W1 = 0.3368710095  T1 = 0.1183032907   period 2: h2 = 0.9923595658  D2 = 0.1170515868
+      u_Th + W u_TT = -0.09930275348   coefficient on the left = -1.472481218
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period claims held: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period claims held: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0002954691037   pi_2'D Z_1 = 0.00480482492   D q1(S) = -0.0003857741486   D q1(L2) = -0.0003395729251   Z_0'D pi_1 = 4.629289783e-5
+         left side -0.00043507270584389   right side -0.00043507270584389 = -0.00043727261 + 2.1998994e-6   difference/scale 8.23e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period claims held, swap into L2: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two-period claims held, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two- and three-period bonds inherited: Z_0 = (0.12, 0.1, 0.13)
+      period 1: h1 = 0.9890760812  Z_1 = (0.09993494748, 0.1324070308)  W1 = 0.3302751096  T1 = 0.1143058177   period 2: h2 = 0.9924793832  D2 = 0.1152199714
+      u_Th + W u_TT = -0.09824040079   coefficient on the left = -1.455153079
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0002885004857   pi_2'D Z_1 = 0.004495803173   D q1(S) = -0.0003607573112   D q1(L2) = -0.0003151501415   Z_0'D pi_1 = -7.704524951e-5
+         left side -0.00041981236993348   right side -0.00041981236993348 = -0.00041627558 + -3.5367854e-6   difference/scale 7.98e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = 0.0004148424385   pi_2'D Z_1 = 0.006471166424   D q1(S) = -0.0003151501415   D q1(L2) = -0.0005084126819   Z_0'D pi_1 = -9.76086628e-5
+         left side -0.00060365925157824   right side -0.00060365925157824 = -0.0005991785 + -4.480755e-6   difference/scale 9.72e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L2 to L3: D h1 = 0.0001418333979   pi_2'D Z_1 = 0.002216771814   D q1(S) = 2.623579131e-5   D q1(L2) = -0.0002101849768   Z_0'D pi_1 = -2.470046785e-5
+         left side -0.00020638930562161   right side -0.00020638930562161 = -0.00020525542 + -1.1338824e-6   difference/scale 2.33e-20
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   time so far 37 s
+
+==============================================================================================================
+PAYOFF: inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, beta = 0.95
+==============================================================================================================
+ Date 1 (the next government is that of period 2)
+   no long-term debt inherited: Z_1 = (0.25, 0.0)   h2 = 0.9989917518  D2 = 0.1281916174  W2 = 0.25
+      D h2 = -4.880930625e-7   D D2 = 0.0001487379454   D q2 = -3.197113863e-7   u_Th + W u_TT = 0.04393119639
+      left side 6.2025140143624e-6   right side 6.2025140143624e-6   difference/scale -5.92e-23
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, no long-term debt inherited: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, no long-term debt inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, no long-term debt inherited: no point of a grid of 326 choices of the period-2 government does better than its solution
+   two-period bonds inherited: Z_1 = (0.1, 0.16)   h2 = 0.9989873413  D2 = 0.1292006305  W2 = 0.2519210632
+      D h2 = -4.88831913e-7   D D2 = 0.0001484136133   D q2 = -3.161246635e-7   u_Th + W u_TT = 0.04457333148
+      left side 6.2790793147374e-6   right side 6.2790793147374e-6   difference/scale -6.63e-23
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period bonds inherited: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period bonds inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period bonds inherited: no point of a grid of 327 choices of the period-2 government does better than its solution
+   two-period claims held: Z_1 = (0.35, -0.1)   h2 = 0.9989804948  D2 = 0.1307666119  W2 = 0.2550496667
+      D h2 = -4.913401681e-7   D D2 = 0.0001483366505   D q2 = -3.115512384e-7   u_Th + W u_TT = 0.04564494377
+      left side 6.4272643211705e-6   right side 6.4272643211705e-6   difference/scale -7.81e-23
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period claims held: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period claims held: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period claims held: no point of a grid of 330 choices of the period-2 government does better than its solution
+ Date 0 (the next government is that of period 1)
+   no long-term debt inherited: Z_0 = (0.33, 0.0, 0.0)
+      period 1: h1 = 0.9986100849  Z_1 = (0.5003426575, -0.2893551997)  W1 = 0.33  T1 = 0.1154352083   period 2: h2 = 0.9990504732  D2 = 0.1156286354
+      u_Th + W u_TT = 0.0524661714   coefficient on the left = -10.96092983
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, no long-term debt inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, no long-term debt inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -9.12758134e-7   pi_2'D Z_1 = 0.0002009585216   D q1(S) = -1.053365412e-6   D q1(L2) = -1.679203106e-6   Z_0'D pi_1 = 0.0
+         left side 1.0004677860997e-5   right side 1.0004677860997e-5 = 1.0004678e-5 + 0.0   difference/scale -2.5e-22
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, no long-term debt inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period bonds inherited: Z_0 = (0.18, 0.16, 0.0)
+      period 1: h1 = 0.9986052235  Z_1 = (0.3094793736, -0.08697879962)  W1 = 0.3318551565  T1 = 0.1160522904   period 2: h2 = 0.9990470821  D2 = 0.116326297
+      u_Th + W u_TT = 0.05306110441   coefficient on the left = -11.04267923
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -9.147894784e-7   pi_2'D Z_1 = 0.0002007591495   D q1(S) = -1.0570091e-6   D q1(L2) = -1.681840822e-6   Z_0'D pi_1 = -1.69121456e-7
+         left side 1.0101726776106e-5   right side 1.0101726776106e-5 = 1.0109599e-5 + -7.8726871e-9   difference/scale -2.71e-22
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period claims held: Z_0 = (0.45, -0.12, 0.0)
+      period 1: h1 = 0.9985947761  Z_1 = (0.6692347394, -0.4628507265)  W1 = 0.3361094285  T1 = 0.1175907923   period 2: h2 = 0.9990401008  D2 = 0.1177329009
+      u_Th + W u_TT = 0.05448854441   coefficient on the left = -11.24788786
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period claims held: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period claims held: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -9.227975718e-7   pi_2'D Z_1 = 0.0002006538193   D q1(S) = -1.06772282e-6   D q1(L2) = -1.692665766e-6   Z_0'D pi_1 = 1.281267384e-7
+         left side 1.0379523606622e-5   right side 1.0379523606622e-5 = 1.037348e-5 + 6.0436182e-9   difference/scale -3.26e-22
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period claims held, swap into L2: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two-period claims held, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two- and three-period bonds inherited: Z_0 = (0.12, 0.1, 0.13)
+      period 1: h1 = 0.9986045754  Z_1 = (0.1086368706, 0.1247158636)  W1 = 0.3320652445  T1 = 0.1161014805   period 2: h2 = 0.999046556  D2 = 0.116444904
+      u_Th + W u_TT = 0.05311862582   coefficient on the left = -11.04919641
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -9.142250077e-7   pi_2'D Z_1 = 0.0002006678487   D q1(S) = -1.056727037e-6   D q1(L2) = -1.680765206e-6   Z_0'D pi_1 = -3.241721805e-7
+         left side 1.0101451675309e-5   right side 1.0101451675309e-5 = 1.0116548e-5 + -1.5096805e-8   difference/scale -2.73e-22
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = -1.312319373e-6   pi_2'D Z_1 = 0.0002880965712   D q1(S) = -1.680765206e-6   D q1(L2) = -2.694497203e-6   Z_0'D pi_1 = -5.18361157e-7
+         left side 1.4500074510971e-5   right side 1.4500074510971e-5 = 1.4524215e-5 + -2.4140249e-8   difference/scale 2.86e-21
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L2 to L3: D h1 = -4.442303067e-7   pi_2'D Z_1 = 9.755533247e-5   D q1(S) = -6.773654095e-7   D q1(L2) = -1.098551034e-6   Z_0'D pi_1 = -2.105481753e-7
+         left side 4.9083879106082e-6   right side 4.9083879106082e-6 = 4.9181932e-6 + -9.8052975e-9   difference/scale 1.73e-21
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the formula holds
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 0, two- and three-period bonds inherited, swap into L2 to L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   time so far 58 s
+
+==============================================================================================================
+PAYOFF: haircut that costs output, chi = 1, beta = 0.95
+==============================================================================================================
+ Date 1 (the next government is that of period 2)
+   no long-term debt inherited: Z_1 = (0.25, 0.0)   h2 = 0.875  D2 = 0.09961203847  W2 = 0.25
+      D h2 = -8.822435663e-19   D D2 = 0.1842884469   D q2 = -0.08753701228   u_Th + W u_TT = -1.464526523e-72
+      left side 2.06241729053e-18   right side -2.3085997080921e-73   difference/scale 1.0
+      PASS  haircut that costs output, chi = 1, date 1, no long-term debt inherited: the formula holds
+      PASS  haircut that costs output, chi = 1, date 1, no long-term debt inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  haircut that costs output, chi = 1, date 1, no long-term debt inherited: no point of a grid of 825 choices of the period-2 government does better than its solution
+   two-period bonds inherited: Z_1 = (0.1, 0.16)   h2 = 0.878794347  D2 = 0.1261670262  W2 = 0.242411306
+      D h2 = 0.006792588601   D D2 = 0.1787523316   D q2 = -0.08490735751   u_Th + W u_TT = -2.081686411e-79
+      left side -0.015357821967394   right side -0.015357821967394   difference/scale 1.16e-16
+      PASS  haircut that costs output, chi = 1, date 1, two-period bonds inherited: the formula holds
+      PASS  haircut that costs output, chi = 1, date 1, two-period bonds inherited: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  haircut that costs output, chi = 1, date 1, two-period bonds inherited: no point of a grid of 825 choices of the period-2 government does better than its solution
+   two-period claims held: Z_1 = (0.35, -0.1)   h2 = 0.8704878556  D2 = 0.08472187151  W2 = 0.2590242889
+      D h2 = -0.004457985503   D D2 = 0.1877046527   D q2 = -0.08915971006   u_Th + W u_TT = -7.911534519e-80
+      left side 0.010680042397749   right side 0.010680042397749   difference/scale 2.12e-16
+      PASS  haircut that costs output, chi = 1, date 1, two-period claims held: the formula holds
+      PASS  haircut that costs output, chi = 1, date 1, two-period claims held: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  haircut that costs output, chi = 1, date 1, two-period claims held: no point of a grid of 825 choices of the period-2 government does better than its solution
+ Date 0 (the next government is that of period 1)
+   no long-term debt inherited: Z_0 = (0.33, 0.0, 0.0)
+      period 1: h1 = 0.835  Z_1 = (0.1544746314, 4.777677571e-30)  W1 = 0.33  T1 = 0.1401337457   period 2: h2 = 0.9227626843  D2 = 0.06215325721
+      u_Th + W u_TT = -3.049389545e-43   coefficient on the left = -2.401994844
+      PASS  haircut that costs output, chi = 1, date 0, no long-term debt inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  haircut that costs output, chi = 1, date 0, no long-term debt inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -8.15198176e-19   pi_2'D Z_1 = 0.2211743361   D q1(S) = -0.1050578096   D q1(L2) = -0.1331954802   Z_0'D pi_1 = 0.0
+         left side 1.9581018158373e-18   right side -5.417487114128e-44 = -5.4174871e-44 + 0.0   difference/scale 1.0
+      PASS  haircut that costs output, chi = 1, date 0, no long-term debt inherited, swap into L2: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, no long-term debt inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period bonds inherited: Z_0 = (0.18, 0.16, 0.0)
+      period 1: h1 = 0.8410268458  Z_1 = (0.1849169945, 4.52812401e-30)  W1 = 0.3179463084  T1 = 0.1079725262   period 2: h2 = 0.9075415028  D2 = 0.07417675814
+      u_Th + W u_TT = 1.081183904e-43   coefficient on the left = -2.307457098
+      PASS  haircut that costs output, chi = 1, date 0, two-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  haircut that costs output, chi = 1, date 0, two-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.008323829249   pi_2'D Z_1 = 0.2190481381   D q1(S) = -0.1040478656   D q1(L2) = -0.1304938594   Z_0'D pi_1 = -0.0166476585
+         left side -0.019206878882143   right side -0.019206878882143 = 1.9852312e-44 + -0.019206879   difference/scale 8.38e-17
+      PASS  haircut that costs output, chi = 1, date 0, two-period bonds inherited, swap into L2: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, two-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two-period claims held: Z_0 = (0.45, -0.12, 0.0)
+      period 1: h1 = 0.8281708581  Z_1 = (0.1343558571, 4.965509292e-30)  W1 = 0.3436582839  T1 = 0.1655441723   period 2: h2 = 0.9328220714  D2 = 0.05416467329
+      u_Th + W u_TT = -2.130023427e-55   coefficient on the left = -2.484686339
+      PASS  haircut that costs output, chi = 1, date 0, two-period claims held: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  haircut that costs output, chi = 1, date 0, two-period claims held: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = -0.006355744031   pi_2'D Z_1 = 0.2230085625   D q1(S) = -0.1059290672   D q1(L2) = -0.1352587932   Z_0'D pi_1 = 0.01271148806
+         left side 0.015792030366267   right side 0.015792030366267 = -3.6820963e-56 + 0.01579203   difference/scale 1.43e-16
+      PASS  haircut that costs output, chi = 1, date 0, two-period claims held, swap into L2: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, two-period claims held, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   two- and three-period bonds inherited: Z_0 = (0.12, 0.1, 0.13)
+      period 1: h1 = 0.8472643308  Z_1 = (0.1020051841, 0.1112771521)  W1 = 0.3054713384  T1 = 0.0860454335   period 2: h2 = 0.8988341328  D2 = 0.1019123318
+      u_Th + W u_TT = 1.348705019e-60   coefficient on the left = -2.245610551
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.01314510106   pi_2'D Z_1 = 0.2200907559   D q1(S) = -0.102640371   D q1(L2) = -0.1232781925   Z_0'D pi_1 = -0.02629020212
+         left side -0.029518777633211   right side -0.029518777633211 = 2.5088703e-61 + -0.029518778   difference/scale 4.71e-17
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L2: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = 0.02010018994   pi_2'D Z_1 = 0.2729893284   D q1(S) = -0.1232781925   D q1(L2) = -0.2144043125   Z_0'D pi_1 = -0.04020037987
+         left side -0.045137198597879   right side -0.045137198597879 = 3.1118745e-61 + -0.045137199   difference/scale 2.55e-16
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L3: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L2 to L3: D h1 = 0.008248676683   pi_2'D Z_1 = 0.07455734235   D q1(S) = -0.03073849182   D q1(L2) = -0.1032577245   Z_0'D pi_1 = -0.01649735337
+         left side -0.018523315390526   right side -0.018523315390527 = 8.4989804e-62 + -0.018523315   difference/scale 6.73e-17
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L2 to L3: the formula holds
+      PASS  haircut that costs output, chi = 1, date 0, two- and three-period bonds inherited, swap into L2 to L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+   time so far 74 s
+
+==============================================================================================================
+SIGNS (one long-term security, the swap into it)
+==============================================================================================================
+   quadratic loss (21), eta = 0.4                 no long-term debt inherited     u_Th+W u_TT -0.132  borrows more 0.006987  D pi_1(L) -0.0009219  D h1 0.0007431
+      PASS  quadratic loss (21), eta = 0.4, no long-term debt inherited: own dilution, D pi_1(L) <= 0
+      PASS  quadratic loss (21), eta = 0.4, no long-term debt inherited: no long-term debt inherited, D h1 > 0 exactly when the sum is negative
+   quadratic loss (21), eta = 0.4                 two-period bonds inherited      u_Th+W u_TT -0.1322  borrows more 0.006913  D pi_1(L) -0.0009189  D h1 0.000757
+      PASS  quadratic loss (21), eta = 0.4, two-period bonds inherited: own dilution, D pi_1(L) <= 0
+      PASS  quadratic loss (21), eta = 0.4, two-period bonds inherited: long-term debt inherited and the sum not positive, so D h1 > 0
+   quadratic loss (21), eta = 0.4                 two-period claims held          u_Th+W u_TT -0.1349  borrows more 0.00735  D pi_1(L) -0.0009816  D h1 0.000776
+      PASS  quadratic loss (21), eta = 0.4, two-period claims held: own dilution, D pi_1(L) <= 0
+      PASS  quadratic loss (21), eta = 0.4, date 1, no long-term debt inherited: own dilution, D pi_2(L) <= 0
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period bonds inherited: own dilution, D pi_2(L) <= 0
+      PASS  quadratic loss (21), eta = 0.4, date 1, two-period claims held: own dilution, D pi_2(L) <= 0
+   inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4 no long-term debt inherited     u_Th+W u_TT -0.09792  borrows more 0.004602  D pi_1(L) -0.0003665  D h1 0.000286
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, no long-term debt inherited: own dilution, D pi_1(L) <= 0
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, no long-term debt inherited: no long-term debt inherited, D h1 > 0 exactly when the sum is negative
+   inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4 two-period bonds inherited      u_Th+W u_TT -0.09825  borrows more 0.004556  D pi_1(L) -0.0003638  D h1 0.0002898
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, two-period bonds inherited: own dilution, D pi_1(L) <= 0
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, two-period bonds inherited: long-term debt inherited and the sum not positive, so D h1 > 0
+   inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4 two-period claims held          u_Th+W u_TT -0.0993  borrows more 0.004805  D pi_1(L) -0.0003858  D h1 0.0002955
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, two-period claims held: own dilution, D pi_1(L) <= 0
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, no long-term debt inherited: own dilution, D pi_2(L) <= 0
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period bonds inherited: own dilution, D pi_2(L) <= 0
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, two-period claims held: own dilution, D pi_2(L) <= 0
+   inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4 no long-term debt inherited     u_Th+W u_TT 0.05247  borrows more 0.000201  D pi_1(L) -1.053e-6  D h1 -9.128e-7
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, no long-term debt inherited: own dilution, D pi_1(L) <= 0
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, no long-term debt inherited: no long-term debt inherited, D h1 > 0 exactly when the sum is negative
+   inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4 two-period bonds inherited      u_Th+W u_TT 0.05306  borrows more 0.0002008  D pi_1(L) -1.057e-6  D h1 -9.148e-7
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, two-period bonds inherited: own dilution, D pi_1(L) <= 0
+   inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4 two-period claims held          u_Th+W u_TT 0.05449  borrows more 0.0002007  D pi_1(L) -1.068e-6  D h1 -9.228e-7
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, two-period claims held: own dilution, D pi_1(L) <= 0
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, no long-term debt inherited: own dilution, D pi_2(L) <= 0
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period bonds inherited: own dilution, D pi_2(L) <= 0
+      PASS  inflation cost with weight (1 + 20T)^2 (elasticity above one), eta = 0.4, date 1, two-period claims held: own dilution, D pi_2(L) <= 0
+   haircut that costs output, chi = 1             no long-term debt inherited     u_Th+W u_TT -3.049e-43  borrows more 0.2212  D pi_1(L) -0.1051  D h1 -8.152e-19
+      PASS  haircut that costs output, chi = 1, no long-term debt inherited: own dilution, D pi_1(L) <= 0
+      PASS  haircut that costs output, chi = 1, no long-term debt inherited: the sum is zero and no long-term debt is inherited, so D h1 = 0
+   haircut that costs output, chi = 1             two-period bonds inherited      u_Th+W u_TT 1.081e-43  borrows more 0.219  D pi_1(L) -0.104  D h1 0.008324
+      PASS  haircut that costs output, chi = 1, two-period bonds inherited: own dilution, D pi_1(L) <= 0
+      PASS  haircut that costs output, chi = 1, two-period bonds inherited: long-term debt inherited and the sum not positive, so D h1 > 0
+   haircut that costs output, chi = 1             two-period claims held          u_Th+W u_TT -2.13e-55  borrows more 0.223  D pi_1(L) -0.1059  D h1 -0.006356
+      PASS  haircut that costs output, chi = 1, two-period claims held: own dilution, D pi_1(L) <= 0
+      PASS  haircut that costs output, chi = 1, date 1, no long-term debt inherited: own dilution, D pi_2(L) <= 0
+      PASS  haircut that costs output, chi = 1, date 1, two-period bonds inherited: own dilution, D pi_2(L) <= 0
+      PASS  haircut that costs output, chi = 1, date 1, two-period claims held: own dilution, D pi_2(L) <= 0
+
+==============================================================================================================
+THE FOUR-PERIOD EQUILIBRIUM (menu S and L2 at date 0, D_{-1} = 1/2)
+==============================================================================================================
+ quadratic loss (21), eta = 0.4
+   period 0: h0 = 0.9746760922  Z_0 = (S 0.07639334752, L2 0.319435394)  maturity L2/(S+L2) = 0.8070040411  T0 = 0.1367476237
+   period 1: h1 = 0.981590502  Z_1 = (S 0.3064288768, L2 -0.05396085072)  T1 = 0.1294329403
+   period 2: h2 = 0.9871710616  D2 = 0.1289774857  T2 = 0.1304864064     period 3: h3 = 0.993516811  T3 = 0.1281413003
+      PASS  quadratic loss (21), eta = 0.4: the four-period equilibrium is found (each government at a maximum)
+   equilibrium issue of period 0: Z_0 = (0.0763933, 0.319435, 0.0)
+      period 1: h1 = 0.981590502  Z_1 = (0.3064288768, -0.05396085072)  W1 = 0.3759638557  T1 = 0.1294329403   period 2: h2 = 0.9871710616  D2 = 0.1289774857
+      u_Th + W u_TT = -0.1503855423   coefficient on the left = -1.173355344
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.001069406527   pi_2'D Z_1 = 0.008676157902   D q1(S) = -0.00128225837   D q1(L2) = -0.001057940518   Z_0'D pi_1 = -0.0004095987077
+         left side -0.001254793863236   right side -0.001254793863236 = -0.0012335876 + -2.1206226e-5   difference/scale 1.56e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0, swap into L2: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = 0.001509431373   pi_2'D Z_1 = 0.01233356728   D q1(S) = -0.001057940518   D q1(L2) = -0.001604915604   Z_0'D pi_1 = -0.0003379436462
+         left side -0.0017710993687665   right side -0.0017710993687665 = -0.001753603 + -1.7496416e-5   difference/scale 2.12e-18
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0, swap into L3: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 0, equilibrium issue of period 0, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      PASS  quadratic loss (21), eta = 0.4: no point of a grid of 294 choices of the period-1 government does better than its solution at the equilibrium issue
+   equilibrium issue of period 1: Z_1 = (0.306429, -0.0539609)   h2 = 0.9871710616  D2 = 0.1289774857  W2 = 0.2554984151
+      D h2 = 0.000571202019   D D2 = 0.006688523897   D q2 = -0.0006225412545   u_Th + W u_TT = -0.102199366
+      left side -0.000631826207653   right side -0.000631826207653   difference/scale 4.81e-19
+      PASS  quadratic loss (21), eta = 0.4, date 1, equilibrium issue of period 1: the formula holds
+      PASS  quadratic loss (21), eta = 0.4, date 1, equilibrium issue of period 1: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  quadratic loss (21), eta = 0.4, date 1, equilibrium issue of period 1: no point of a grid of 825 choices of the period-2 government does better than its solution
+      PASS  quadratic loss (21), eta = 0.4: at the equilibrium the period-1 government inflates less along the swap into L2 at date 0 (D h1 > 0)
+      PASS  quadratic loss (21), eta = 0.4: at the equilibrium the period-1 government borrows more along that swap
+      PASS  quadratic loss (21), eta = 0.4: at the equilibrium the period-2 government inflates less along the swap into L2 at date 1 (D h2 > 0)
+   time so far 146 s
+
+ inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4
+   period 0: h0 = 0.9816295032  Z_0 = (S 0.08976125156, L2 0.3080173028)  maturity L2/(S+L2) = 0.7743436629  T0 = 0.1351710593
+   period 1: h1 = 0.9862253071  Z_1 = (S 0.2922748031, L2 -0.03560366629)  T1 = 0.131016713
+   period 2: h2 = 0.9904750225  D2 = 0.1314210932  T2 = 0.1319105915     period 3: h3 = 0.9951307466  T3 = 0.1307811706
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4: the four-period equilibrium is found (each government at a maximum)
+   equilibrium issue of period 0: Z_0 = (0.0897613, 0.308017, 0.0)
+      period 1: h1 = 0.9862253071  Z_1 = (0.2922748031, -0.03560366629)  W1 = 0.3795905242  T1 = 0.131016713   period 2: h2 = 0.9904750225  D2 = 0.1314210932
+      u_Th + W u_TT = -0.1087563032   coefficient on the left = -1.538020558
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0: (F1) u_h = gamma_1 W_1 and (F2) for both securities that period 1 leaves
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0: envelope step dV_2/dZ_1 = -gamma_2 h_2 pi_2, and the coefficient on the left is negative
+      swap into L2: D h1 = 0.0003762804528   pi_2'D Z_1 = 0.005559190632   D q1(S) = -0.0004701925724   D q1(L2) = -0.0004158903896   Z_0'D pi_1 = -0.000144827448
+         left side -0.00057872707195173   right side -0.00057872707195173 = -0.00057109477 + -7.6323058e-6   difference/scale 9.43e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0, swap into L2: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0, swap into L2: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      swap into L3: D h1 = 0.0005358583459   pi_2'D Z_1 = 0.007956892493   D q1(S) = -0.0004158903896   D q1(L2) = -0.0006783059724   Z_0'D pi_1 = -0.0001281014361
+         left side -0.00082416115214517   right side -0.00082416115214517 = -0.0008174103 + -6.7508566e-6   difference/scale 1.13e-18
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0, swap into L3: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 0, equilibrium issue of period 0, swap into L3: the swap leaves V_1 unchanged, and D T_1 = W_1 D h_1 - (beta gamma_2 h_2/gamma_1) pi_2'D Z_1
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4: no point of a grid of 288 choices of the period-1 government does better than its solution at the equilibrium issue
+   equilibrium issue of period 1: Z_1 = (0.292275, -0.0356037)   h2 = 0.9904750225  D2 = 0.1314210932  W2 = 0.2586160153
+      D h2 = 0.0001991599444   D D2 = 0.004289616739   D q2 = -0.0002550367197   u_Th + W u_TT = -0.07403914139
+      left side -0.00029662256775705   right side -0.00029662256775705   difference/scale 3.92e-19
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, equilibrium issue of period 1: the formula holds
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, equilibrium issue of period 1: (F1) u_h = gamma_2 W_2, the swap leaves V_2 unchanged, and the coefficient on the left is negative
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4, date 1, equilibrium issue of period 1: no point of a grid of 793 choices of the period-2 government does better than its solution
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4: at the equilibrium the period-1 government inflates less along the swap into L2 at date 0 (D h1 > 0)
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4: at the equilibrium the period-1 government borrows more along that swap
+      PASS  inflation cost with weight 1 + 3T (elasticity below one), eta = 0.4: at the equilibrium the period-2 government inflates less along the swap into L2 at date 1 (D h2 > 0)
+   time so far 247 s
+
+
+175 of 175 checks passed
+ALL CHECKS PASSED

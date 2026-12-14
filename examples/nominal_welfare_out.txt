@@ -1,0 +1,152 @@
+Nominal example: welfare magnitudes. D_{-1} = 1/2, lambda_pi = 1, eps = eta D_{-1}^2. Losses divided by lambda_pi.
+
+ROUTE A (function R of Appendix B.2) and ROUTE B (nested minimization of the losses)
+
+beta = 0.95, eps = 0.005
+   loss           commitment              all short               optimal maturity
+   Route A   0.00087489596816517614134  0.00087573947515815081278  0.00087573871844386194932
+   Route B   0.00087489596816517614134  0.00087573947515815081278  0.00087573871844386194932
+   gain  A 7.56714288863461e-10   B 7.56714288863461e-10
+   gap   A 8.43506992974671e-7   B 8.43506992974671e-7
+   share A 0.000897104938270717   B 0.000897104938270717
+   optimal issue: m0* A 0.927689687627  B 0.927689687627;  D0*/D A 0.716122847259  B 0.716122847259;  all short: D0/D A 0.682520183037  B 0.682520183037
+   PASS  0.95, 0.005: the three losses agree between routes A and B to 1e-25
+   PASS  0.95, 0.005: gain and gap agree between the routes to 12 significant digits
+   PASS  0.95, 0.005: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.95, 0.005: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.95, 0.005: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.95, 0.005: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.95, eps = 0.0125
+   loss           commitment              all short               optimal maturity
+   Route A   0.0021815828626336881292  0.0021867734381040671646  0.0021867620536003856543
+   Route B   0.0021815828626336881292  0.0021867734381040671646  0.0021867620536003856543
+   gain  A 1.13845036815103e-8   B 1.13845036815103e-8
+   gap   A 5.19057547037904e-6   B 5.19057547037904e-6
+   share A 0.00219330279397304   B 0.00219330279397304
+   optimal issue: m0* A 0.924805647189  B 0.924805647189;  D0*/D A 0.714916957033  B 0.714916957033;  all short: D0/D A 0.680907296774  B 0.680907296774
+   PASS  0.95, 0.0125: the three losses agree between routes A and B to 1e-25
+   PASS  0.95, 0.0125: gain and gap agree between the routes to 12 significant digits
+   PASS  0.95, 0.0125: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.95, 0.0125: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.95, 0.0125: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.95, 0.0125: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.95, eps = 0.025
+   loss           commitment              all short               optimal maturity
+   Route A   0.0043446880981231397771  0.0043649304212654190529  0.0043648447723938538121
+   Route B   0.0043446880981231397771  0.0043649304212654190529  0.0043648447723938538121
+   gain  A 8.56488715652408e-8   B 8.56488715652408e-8
+   gap   A 2.02423231422793e-5   B 2.02423231422793e-5
+   share A 0.00423117796130572   B 0.00423117796130572
+   optimal issue: m0* A 0.920243591408  B 0.920243591408;  D0*/D A 0.712946786989  B 0.712946786989;  all short: D0/D A 0.678279098791  B 0.678279098791
+   PASS  0.95, 0.025: the three losses agree between routes A and B to 1e-25
+   PASS  0.95, 0.025: gain and gap agree between the routes to 12 significant digits
+   PASS  0.95, 0.025: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.95, 0.025: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.95, 0.025: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.95, 0.025: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.95, eps = 0.1
+   loss           commitment              all short               optimal maturity
+   Route A   0.016970294374658208926  0.017252013236018156523  0.017248079175430904323
+   Route B   0.016970294374658208926  0.017252013236018156523  0.017248079175430904323
+   gain  A 3.9340605872522e-6   B 3.9340605872522e-6
+   gap   A 0.000281718861359948   B 0.000281718861359948
+   share A 0.0139644912955463   B 0.0139644912955463
+   optimal issue: m0* A 0.89788451777  B 0.89788451777;  D0*/D A 0.702080528814  B 0.702080528814;  all short: D0/D A 0.66392057988  B 0.66392057988
+   PASS  0.95, 0.1: the three losses agree between routes A and B to 1e-25
+   PASS  0.95, 0.1: gain and gap agree between the routes to 12 significant digits
+   PASS  0.95, 0.1: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.95, 0.1: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.95, 0.1: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.95, 0.1: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.95, eps = 0.25
+   loss           commitment              all short               optimal maturity
+   Route A   0.040724150538966283537  0.042123178215714657971  0.042086919720410190921
+   Route B   0.040724150538966283537  0.042123178215714657971  0.042086919720410190921
+   gain  A 3.62584953044671e-5   B 3.62584953044671e-5
+   gap   A 0.00139902767674837   B 0.00139902767674837
+   share A 0.025916924952292   B 0.025916924952292
+   optimal issue: m0* A 0.868581062173  B 0.868581062173;  D0*/D A 0.684269228769  B 0.684269228769;  all short: D0/D A 0.640788020308  B 0.640788020308
+   PASS  0.95, 0.25: the three losses agree between routes A and B to 1e-25
+   PASS  0.95, 0.25: gain and gap agree between the routes to 12 significant digits
+   PASS  0.95, 0.25: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.95, 0.25: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.95, 0.25: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.95, 0.25: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.5, eps = 0.00025
+   loss           commitment              all short               optimal maturity
+   Route A   0.000071418371717411434017  0.000071422948135002163377  0.000071422947906169295909
+   Route B   0.000071418371717411434017  0.000071422948135002163377  0.000071422947906169295909
+   gain  A 2.28832867467748e-13   B 2.28832867467748e-13
+   gap   A 4.57641759072936e-9   B 4.57641759072936e-9
+   share A 5.00026195011802e-5   B 5.00026195011802e-5
+   optimal issue: m0* A 0.545420865317  B 0.545420865317;  D0*/D A 1.17835473028  B 1.17835473028;  all short: D0/D A 0.856978884782  B 0.856978884782
+   PASS  0.5, 0.00025: the three losses agree between routes A and B to 1e-25
+   PASS  0.5, 0.00025: gain and gap agree between the routes to 12 significant digits
+   PASS  0.5, 0.00025: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.5, 0.00025: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.5, 0.00025: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.5, 0.00025: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.8, eps = 0.00025
+   loss           commitment              all short               optimal maturity
+   Route A   0.000051224260884384291787  0.000051227108459438007895  0.00005122710832148568686
+   Route B   0.000051224260884384291787  0.000051227108459438007895  0.00005122710832148568686
+   gain  A 1.37952321035216e-13   B 1.37952321035216e-13
+   gap   A 2.84757505371611e-9   B 2.84757505371611e-9
+   share A 4.84455434651977e-5   B 4.84455434651977e-5
+   optimal issue: m0* A 0.762635692355  B 0.762635692355;  D0*/D A 0.870411853643  B 0.870411853643;  all short: D0/D A 0.737628132784  B 0.737628132784
+   PASS  0.8, 0.00025: the three losses agree between routes A and B to 1e-25
+   PASS  0.8, 0.00025: gain and gap agree between the routes to 12 significant digits
+   PASS  0.8, 0.00025: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.8, 0.00025: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.8, 0.00025: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.8, 0.00025: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+beta = 0.99, eps = 0.00025
+   loss           commitment              all short               optimal maturity
+   Route A   0.000042082583456662285337  0.000042084550428036412966  0.000042084550340242068848
+   Route B   0.000042082583456662285337  0.000042084550428036412966  0.000042084550340242068848
+   gain  A 8.77943441182736e-14   B 8.77943441182736e-14
+   gap   A 1.96697137412763e-9   B 1.96697137412763e-9
+   share A 4.46342764684164e-5   B 4.46342764684164e-5
+   optimal issue: m0* A 0.985088434611  B 0.985088434611;  D0*/D A 0.676644956252  B 0.676644956252;  all short: D0/D A 0.669960708776  B 0.669960708776
+   PASS  0.99, 0.00025: the three losses agree between routes A and B to 1e-25
+   PASS  0.99, 0.00025: gain and gap agree between the routes to 12 significant digits
+   PASS  0.99, 0.00025: the issues agree (m0*, D0*, and the all-short D0), and Route B is at a minimum in every problem
+   PASS  0.99, 0.00025: commitment has Pi_1 = Pi_2 = 1 in Route B, and the same Pi_0 as Route A
+   PASS  0.99, 0.00025: m0* and D0*/D_{-1} are those of Table 3
+   PASS  0.99, 0.00025: loss(optimal) < loss(all short), and loss(commitment) < loss(optimal)
+
+
+TABLE 3, new columns (from Route A, confirmed by Route B)
+ beta      eps           gain            gap     share, pct  lead. order   gain/period, pct  gain/commit., pct
+ 0.95    0.005    7.56714e-10     8.43507e-7      0.0897105    0.0910802         2.65281e-8         8.64919e-5
+ 0.95   0.0125     1.13845e-8     5.19058e-6        0.21933     0.227701         3.99106e-7        0.000521846
+ 0.95    0.025     8.56489e-8     2.02423e-5       0.423118     0.455401         3.00259e-6         0.00197135
+ 0.95      0.1     3.93406e-6    0.000281719        1.39645       1.8216        0.000137916           0.023182
+ 0.95     0.25     3.62585e-5     0.00139903        2.59169      4.55401         0.00127111          0.0890344
+  0.5  0.00025    2.28833e-13     4.57642e-9     0.00500026   0.00500928        1.30762e-11         3.20412e-7
+  0.8  0.00025    1.37952e-13     2.84758e-9     0.00484455   0.00484938        5.65378e-12         2.69311e-7
+ 0.99  0.00025    8.77943e-14     1.96697e-9     0.00446343   0.00446661        2.95594e-12         2.08624e-7
+
+
+ROUTE C (leading order) against Route A as eps falls
+ beta      eps     gain/leading      gap/leading    share/leading
+ 0.95     1e-2     0.9502974453     0.9793121648     0.9703723485
+ 0.95     1e-3      0.994852653     0.9978908803     0.9969553512
+ 0.95     1e-4     0.9994834319     0.9997886758     0.9996946916
+ 0.95     1e-5     0.9999483248     0.9999788635     0.9999694607
+   PASS  beta = 0.95: at eps = 1e-5 the exact gain, gap and share equal the leading-order formulas within 1e-3
+  0.5     1e-2     0.8938048823     0.9581313961     0.9328625342
+  0.5     1e-3     0.9885161043     0.9956433846      0.992841533
+  0.5     1e-4     0.9988422534     0.9995625624     0.9992793757
+  0.5     1e-5      0.999884131     0.9999562384     0.9999278894
+   PASS  beta = 0.5: at eps = 1e-5 the exact gain, gap and share equal the leading-order formulas within 1e-3
+
+50 of 50 checks passed
+ALL CHECKS PASSED
