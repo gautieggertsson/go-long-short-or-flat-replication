@@ -39,3 +39,7 @@ Comments inside some scripts use the section and equation numbers of earlier dra
 | `examples/two_state_example.py` | Default and nominal examples with a shock of two values | Appendix B.9, Table 5 |
 | `persistent-shocks/*.py` | The same with a shock that lasts | Appendix B.9 |
 | `examples/real_two_state_example.py` | Real debt with a shock of two values | Appendix B.9 |
+
+## License
+
+The code is released under the MIT License. See `LICENSE`.
