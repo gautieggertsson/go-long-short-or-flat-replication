@@ -28,6 +28,7 @@ Comments inside some scripts use the section and equation numbers of earlier dra
 | `selective-default/selective_default.py` | Solver for the selective-default example | Appendix A.9 |
 | `selective-default/selective_default_check.py` | Proposition 2 and the margin in that example, and its optimal issue | Appendix A.9 |
 | `selective-default/selective_default_global.py` | Global search over the period-1 problems | Appendix A.9 |
+| `selective-default/selective_default_period0_search.py` | Search for a better period-0 issue than the reported optimum, from many starting points and with two global searches | Appendix A.9 |
 | `selective-default/shadow_value_check.py` | Shadow value of revenue after a default | Appendix A.9 |
 | `examples/nominal_global_check.py` | Global optimum of the nominal example | Appendix B.2, Table 4 |
 | `examples/nominal_welfare.py` | Welfare column of Table 4, by two routes | Table 4, Appendix B.7 |

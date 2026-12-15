@@ -1,0 +1,10 @@
+reported optimum V0 = -0.015349152350
+multi-start L-BFGS-B: 76 runs, 40 s
+  best value found -0.015349152350 at [0.       0.057383 0.077468 0.080501]
+  runs within 1e-9 of the reported optimum: 74; runs above it by more than 1e-10: 0
+  distinct end points (value, issue):
+    -0.015349152  [0.     0.0574 0.0775 0.0805]
+    -0.015349210  [0.0017 0.057  0.0789 0.0776]
+    -0.015349240  [0.0016 0.0554 0.0885 0.069 ]
+differential evolution seed 0: V0 = -0.015349152350 at [0.       0.057383 0.077468 0.080501]  (135 s)
+differential evolution seed 1: V0 = -0.015349152350 at [0.       0.057383 0.077469 0.0805  ]  (248 s)
